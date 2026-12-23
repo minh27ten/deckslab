@@ -1,0 +1,125 @@
+{
+  "schemaVersion": 9,
+  "format": "poker",
+  "customSize": {
+    "widthMm": 63.5,
+    "heightMm": 88.9,
+    "lockAspect": false
+  },
+  "preset": "tcg",
+  "content": {
+    "title": "SOLAR FLARE",
+    "subtitle": "Pyromancy Spell",
+    "cost": "3",
+    "rarity": "Rare",
+    "description": "Deal 6 {DMG} to all enemies and inflict {FIRE} **Burn 2**.\n\nIf you played a *Solar* card this turn, gain 1 {MANA} and draw 1 {DRAW}.",
+    "statLeftLabel": "ATK",
+    "statLeftValue": "6",
+    "statRightLabel": "BURN",
+    "statRightValue": "2",
+    "footerText": "DECKSLAB // 001"
+  },
+  "artwork": {
+    "mode": "procedural",
+    "proceduralId": "solar-flare",
+    "customDataUrl": null,
+    "customFileName": null,
+    "fit": "cover",
+    "backdrop": "dark",
+    "zoom": 100,
+    "panX": 0,
+    "panY": 0,
+    "flipX": false,
+    "flipY": false,
+    "rotation": 0
+  },
+  "style": {
+    "backgroundColor": "#1E1828",
+    "panelColor": "#F5EBD4",
+    "accentColor": "#E8A317",
+    "frameColor": "#3B2D4E",
+    "textColor": "#1B1410",
+    "statLeftColor": "#991B1B",
+    "statRightColor": "#1E3A8A",
+    "fontPairing": "classic-rpg",
+    "borderWidth": 8,
+    "artHeightPct": 40,
+    "bodyFontScale": 100,
+    "bodyAlign": "left",
+    "showCostBadge": true,
+    "showStatsFooter": true,
+    "showRarityBadge": true,
+    "foilMode": "holo",
+    "foilLayers": [
+      {
+        "id": "foil-holo",
+        "type": "holo",
+        "enabled": true,
+        "colorPrimary": "#FF0080",
+        "colorSecondary": "#00FFC3",
+        "opacity": 72
+      }
+    ]
+  },
+  "layers": [
+    {
+      "id": "background",
+      "label": "Background",
+      "visible": true
+    },
+    {
+      "id": "artwork",
+      "label": "Artwork",
+      "visible": true
+    },
+    {
+      "id": "frame",
+      "label": "Frame & Border",
+      "visible": true
+    },
+    {
+      "id": "title",
+      "label": "Title & Type",
+      "visible": true
+    },
+    {
+      "id": "cost",
+      "label": "Cost Badge",
+      "visible": true
+    },
+    {
+      "id": "body",
+      "label": "Body Text",
+      "visible": true
+    },
+    {
+      "id": "stats",
+      "label": "Stats Footer",
+      "visible": true
+    }
+  ],
+  "layout": {
+    "offsets": {},
+    "sizeDeltas": {},
+    "titleAlign": "left",
+    "subtitleAlign": "left",
+    "footerAlign": "center",
+    "statLeftAlign": "left",
+    "statRightAlign": "right",
+    "bodyVerticalAlign": "middle"
+  },
+  "customFrame": {
+    "enabled": false,
+    "dataUrl": null,
+    "fileName": null,
+    "fit": "stretch",
+    "opacity": 100,
+    "hidePresetFrame": false,
+    "scaleToBleed": false,
+    "widthPct": 100,
+    "heightPct": 100
+  },
+  "overlays": [],
+  "customRarities": [],
+  "customIcons": []
+}

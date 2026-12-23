@@ -1,0 +1,8 @@
+{
+  "appName": "DeckSlab",
+  "slug": "deckslab",
+  "edition": "mini",
+  "outDir": "dist",
+  "filename": "DeckSlab-Mini.html",
+  "titleTemplate": "DeckSlab v{{version}} — Offline Visual Card &amp; Deck Workbench"
+}

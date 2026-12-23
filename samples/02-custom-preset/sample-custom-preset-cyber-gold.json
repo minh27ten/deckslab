@@ -1,0 +1,50 @@
+{
+  "id": "preset-cyber-gold-brutal",
+  "name": "Cyber Gold Brutal",
+  "tag": "CUSTOM",
+  "basePreset": "scifi",
+  "swatchColors": [
+    "#121216",
+    "#FFE600",
+    "#FF2E93"
+  ],
+  "style": {
+    "backgroundColor": "#121216",
+    "panelColor": "#1E1E26",
+    "accentColor": "#FFE600",
+    "frameColor": "#FF2E93",
+    "textColor": "#FFF6B3",
+    "statLeftColor": "#00F0FF",
+    "statRightColor": "#FF2E93",
+    "fontPairing": "mono-tech",
+    "borderWidth": 7,
+    "artHeightPct": 38,
+    "bodyFontScale": 100,
+    "bodyAlign": "left",
+    "showCostBadge": true,
+    "showStatsFooter": true,
+    "showRarityBadge": true,
+    "foilMode": "holo",
+    "foilLayers": [
+      {
+        "id": "foil-holo",
+        "type": "holo",
+        "enabled": true,
+        "colorPrimary": "#FF0080",
+        "colorSecondary": "#00FFC3",
+        "opacity": 72
+      }
+    ]
+  },
+  "layout": {
+    "offsets": {},
+    "sizeDeltas": {},
+    "titleAlign": "left",
+    "subtitleAlign": "left",
+    "footerAlign": "center",
+    "statLeftAlign": "left",
+    "statRightAlign": "right",
+    "bodyVerticalAlign": "middle"
+  },
+  "format": "poker"
+}

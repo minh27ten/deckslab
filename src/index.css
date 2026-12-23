@@ -1,0 +1,278 @@
+@import "tailwindcss";
+
+@theme {
+  --font-mono: 'Space Mono', 'Cascadia Mono', Consolas, monospace;
+}
+
+@layer base {
+  :root {
+    --ds-yellow: #FFE600;
+    --ds-butter: #FFF6B3;
+    --ds-white: #FFFFFF;
+    --ds-pink: #FF2E93;
+    --ds-black: #000000;
+  }
+
+  * {
+    border-radius: 0px !important;
+    box-sizing: border-box;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    font-family: 'Space Mono', 'Cascadia Mono', Consolas, monospace;
+    background-color: #FFF6B3;
+    color: #000000;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  select:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  canvas:focus-visible,
+  [tabindex]:focus-visible {
+    outline: 3px solid #FF2E93;
+    outline-offset: 1px;
+  }
+
+  .bg-\[\#FF2E93\]:focus-visible,
+  .bg-\[\#FF2E93\] :focus-visible,
+  .bg-\[\#FFE600\]:focus-visible,
+  .bg-\[\#FFE600\] :focus-visible,
+  [data-testid="toast-banner"] button:focus-visible,
+  header button:focus-visible,
+  header select:focus-visible,
+  header input:focus-visible,
+  header a:focus-visible,
+  input[type="checkbox"]:checked:focus-visible {
+    outline: 3px solid #000000;
+    outline-offset: 2px;
+  }
+
+  [data-testid="card-stage-wrapper"] :focus-visible,
+  .bg-white :focus-visible,
+  .bg-\[\#FFF6B3\] :focus-visible {
+    outline: 3px solid #FF2E93;
+    outline-offset: 1px;
+  }
+
+  .bg-black :focus-visible,
+  .bg-\[\#FFF6B3\] .bg-black :focus-visible,
+  .bg-white .bg-black :focus-visible {
+    outline: 3px solid #FFE600;
+    outline-offset: 2px;
+  }
+
+  [data-testid="card-stage-wrapper"] canvas:focus-visible {
+    outline: 3px solid #FF2E93;
+    outline-offset: 2px;
+  }
+
+  .bg-white .bg-\[\#FF2E93\]:focus-visible,
+  .bg-\[\#FFF6B3\] .bg-\[\#FF2E93\]:focus-visible,
+  .bg-white .bg-\[\#FFE600\]:focus-visible,
+  .bg-\[\#FFF6B3\] .bg-\[\#FFE600\]:focus-visible,
+  [data-testid="card-stage-wrapper"] .bg-\[\#FF2E93\]:focus-visible,
+  [data-testid="card-stage-wrapper"] .bg-\[\#FFE600\]:focus-visible {
+    outline: 3px solid #000000;
+    outline-offset: 2px;
+  }
+
+  .bg-white .bg-\[\#FFE600\] :focus-visible,
+  .bg-\[\#FFF6B3\] .bg-\[\#FFE600\] :focus-visible,
+  .bg-white .bg-\[\#FF2E93\] :focus-visible,
+  .bg-\[\#FFF6B3\] .bg-\[\#FF2E93\] :focus-visible {
+    outline: 3px solid #000000;
+    outline-offset: 2px;
+  }
+
+  .bg-black .bg-\[\#FF2E93\]:focus-visible,
+  .bg-\[\#FFF6B3\] .bg-black .bg-\[\#FF2E93\]:focus-visible {
+    outline: 3px solid #FFE600;
+    outline-offset: 2px;
+  }
+
+  header button.bg-black:focus-visible,
+  header a.bg-black:focus-visible,
+  header.bg-\[\#FFE600\] button.bg-black:focus-visible,
+  header.bg-\[\#FFE600\] a.bg-black:focus-visible {
+    outline: 3px solid #FFE600;
+    outline-offset: -3px;
+  }
+
+  [role="tablist"] button.bg-\[\#FFE600\]:focus-visible {
+    outline: 3px solid #000000;
+    outline-offset: -4px;
+  }
+
+  .bg-black .bg-\[\#FFE600\]:focus-visible {
+    outline: 3px solid #FF2E93;
+    outline-offset: 2px;
+  }
+
+  input[type="range"].nb-range:focus-visible {
+    outline-offset: 4px;
+  }
+}
+
+/* Neo-Brutalist Drafting Grid Backdrop */
+.bg-drafting-grid {
+  background-color: #FFF6B3;
+  background-image:
+    linear-gradient(to right, rgba(0, 0, 0, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.08) 1px, transparent 1px),
+    linear-gradient(to right, rgba(0, 0, 0, 0.16) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.16) 1px, transparent 1px);
+  background-size: 20px 20px, 20px 20px, 100px 100px, 100px 100px;
+}
+
+@layer components {
+  /* Strict Neo-Brutalist Button & Press Mechanics */
+  .nb-btn {
+    border: 3px solid #000000;
+    box-shadow: 4px 4px 0 0 #000000;
+    transition: transform 80ms linear, box-shadow 80ms linear, background-color 80ms linear;
+  }
+
+  .nb-btn:hover:not(:disabled) {
+    transform: translate(-1px, -1px);
+    box-shadow: 5px 5px 0 0 #000000;
+  }
+
+  .nb-btn:active:not(:disabled) {
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0 0 #000000;
+  }
+
+  .nb-btn-sm {
+    border: 2px solid #000000;
+    box-shadow: 3px 3px 0 0 #000000;
+    transition: transform 80ms linear, box-shadow 80ms linear, background-color 80ms linear;
+  }
+
+  .nb-btn-sm:hover:not(:disabled) {
+    transform: translate(-1px, -1px);
+    box-shadow: 4px 4px 0 0 #000000;
+  }
+
+  .nb-btn-sm:active:not(:disabled) {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0 0 #000000;
+  }
+
+  /* Strict Neo-Brutalist Range Input */
+  input[type="range"].nb-range {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 14px;
+    background: #FFFFFF;
+    border: 2px solid #000000;
+    cursor: pointer;
+  }
+
+  input[type="range"].nb-range:disabled {
+    background: #FFF6B3;
+    border-style: dashed;
+    cursor: not-allowed;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nb-btn,
+  .nb-btn-sm,
+  .foil-card-wrapper,
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+input[type="range"].nb-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 20px;
+  background: #FFE600;
+  border: 2px solid #000000;
+  box-shadow: 2px 2px 0 0 #000000;
+  cursor: pointer;
+}
+
+input[type="range"].nb-range::-moz-range-thumb {
+  width: 16px;
+  height: 20px;
+  background: #FFE600;
+  border: 2px solid #000000;
+  box-shadow: 2px 2px 0 0 #000000;
+  border-radius: 0px;
+  cursor: pointer;
+}
+
+input[type="range"].nb-range:disabled::-webkit-slider-thumb {
+  background: #FFF6B3;
+  border-style: dashed;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+input[type="range"].nb-range:disabled::-moz-range-thumb {
+  width: 16px;
+  height: 20px;
+  background: #FFF6B3;
+  border: 2px dashed #000000;
+  box-shadow: none;
+  border-radius: 0px;
+  cursor: not-allowed;
+}
+
+/* Custom Neo-Brutalist Scrollbar */
+.nb-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: #000000 #FFF6B3;
+}
+
+.nb-scroll::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+.nb-scroll::-webkit-scrollbar-track:vertical {
+  background: #FFF6B3;
+  border-left: 2px solid #000000;
+}
+
+.nb-scroll::-webkit-scrollbar-track:horizontal {
+  background: #FFF6B3;
+  border-top: 2px solid #000000;
+}
+
+.nb-scroll::-webkit-scrollbar-thumb {
+  background: #000000;
+  border: 2px solid #FFF6B3;
+}
+
+/* 3D Foil Preview Effects (Isolated strictly inside the 3D card stage) */
+.foil-stage {
+  perspective: 1100px;
+}
+
+.foil-card-wrapper {
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.foil-overlay {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
