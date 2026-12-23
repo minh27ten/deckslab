@@ -53,4 +53,6 @@ Reference fixtures for supported import/upload slots live in `samples/` (`README
 
 [MIT](LICENSE) — Copyright (c) 2026 minh27ten. Optional Full/Pro batch production modules remain private and are distributed as compiled builds on [itch.io](https://minh27ten.itch.io/deckslab).
 
+[![As seen on Open Source Alternatives](https://www.opensourcealternatives.to/badge-osa.svg)](https://www.opensourcealternatives.to)
+
 <!-- slug: deckslab | edition: mini | version: v1.3.4 -->
