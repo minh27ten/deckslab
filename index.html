@@ -3,12 +3,12 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>DeckSlab v1.3.6 — Offline Visual Card &amp; Deck Workbench</title>
+    <title>DeckSlab v1.3.7 - Offline Visual Card &amp; Deck Workbench</title>
     <meta
       name="description"
-      content="DeckSlab v1.3.6 by minh27ten — 100% client-side visual card designer for tabletop/TTRPG creators and digital game developers (Unity, Godot) with 300 DPI PNG export."
+      content="DeckSlab v1.3.7 by minh27ten - 100% client-side visual card designer for tabletop/TTRPG creators and digital game developers (Unity, Godot) with 300 DPI PNG export."
     />
-    <meta property="og:title" content="DeckSlab v1.3.6 — Offline Visual Card &amp; Deck Workbench" />
+    <meta property="og:title" content="DeckSlab v1.3.7 - Offline Visual Card &amp; Deck Workbench" />
     <meta
       property="og:description"
       content="100% client-side visual card designer with deterministic 300 DPI PNG export, print bleed guides, inline icon markup, and 3D foil preview."
@@ -36,7 +36,7 @@
           linear-gradient(to bottom, rgba(0, 0, 0, 0.16) 1px, transparent 1px);
         background-size: 20px 20px, 20px 20px, 100px 100px, 100px 100px;
         opacity: 1;
-        transition: opacity 280ms ease-out;
+        transition: opacity 80ms ease-out;
         cursor: pointer;
         user-select: none;
         font-family: 'Space Mono', 'Cascadia Mono', Consolas, monospace;
@@ -55,7 +55,7 @@
         background: #FFFFFF;
         border: 4px solid #000000;
         box-shadow: 6px 6px 0 0 #000000;
-        animation: boot-splash-card-in 180ms ease-out forwards;
+        animation: boot-splash-card-in 50ms ease-out forwards;
       }
       .boot-splash-bar {
         display: flex;
@@ -127,7 +127,7 @@
         background: #FF2E93;
         transform-origin: left center;
         transform: scaleX(0);
-        animation: boot-splash-progress 1180ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        animation: boot-splash-progress 60ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
       }
       .boot-splash-footer {
         margin-top: 12px;
@@ -153,7 +153,7 @@
       }
       @media (prefers-reduced-motion: reduce) {
         #app-boot-splash {
-          transition-duration: 80ms;
+          transition-duration: 30ms;
         }
         .boot-splash-card {
           animation: none;
@@ -178,7 +178,7 @@
             </svg>
             <span>MINH27TEN // BOOT</span>
           </span>
-          <span id="boot-splash-meta" class="boot-splash-meta">v1.3.6</span>
+          <span id="boot-splash-meta" class="boot-splash-meta">v1.3.7</span>
         </div>
         <div class="boot-splash-body">
           <div class="boot-splash-title-row">

@@ -25,6 +25,7 @@ export interface WorkspacePrefs {
   inspectorTab: InspectorTab;
   activeSlotId: string | null;
   savedCustomRarities: CustomRarityDef[];
+  onboardingDismissed?: boolean;
 }
 
 export function createDefaultWorkspacePrefs(): WorkspacePrefs {
@@ -39,6 +40,7 @@ export function createDefaultWorkspacePrefs(): WorkspacePrefs {
     inspectorTab: 'content',
     activeSlotId: null,
     savedCustomRarities: [],
+    onboardingDismissed: false,
   };
 }
 
@@ -99,6 +101,7 @@ export function sanitizeWorkspacePrefs(raw: unknown): WorkspacePrefs {
     inspectorTab,
     activeSlotId: activeSlotId || null,
     savedCustomRarities,
+    onboardingDismissed: Boolean(obj.onboardingDismissed),
   };
 }
 

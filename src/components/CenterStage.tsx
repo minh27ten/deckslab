@@ -65,6 +65,7 @@ import type {
 } from '../core/types';
 import { CanvasInteractionOverlay } from './CanvasInteractionOverlay';
 import { FoilControlsPanel } from './FoilControlsPanel';
+import { QuickStartCard } from './QuickStartCard';
 
 const MAX_PREVIEW_DIM = 3072;
 const MAX_PREVIEW_PIXELS = 6_000_000;
@@ -148,6 +149,10 @@ interface CenterStageProps {
   textOverflowed: boolean;
   truncatedFields: string[];
   onRenderReport?: (report: RenderCardResult) => void;
+  showQuickStart?: boolean;
+  quickStartExpanded?: boolean;
+  onExpandQuickStart?: () => void;
+  onDismissQuickStart?: () => void;
   className?: string;
 }
 
@@ -237,6 +242,10 @@ export const CenterStage = memo(function CenterStage({
   textOverflowed,
   truncatedFields,
   onRenderReport,
+  showQuickStart = false,
+  quickStartExpanded = false,
+  onExpandQuickStart,
+  onDismissQuickStart,
   className = '',
 }: CenterStageProps) {
   const stageRef = useRef<HTMLDivElement | null>(null);
@@ -1936,6 +1945,7 @@ export const CenterStage = memo(function CenterStage({
       </div>
 
       {/* Main Scrollable Drafting Workspace — uses m-auto child so high zoom never clips top/left */}
+      <div className="flex-1 min-h-0 relative flex flex-col overflow-hidden">
       <div
         ref={stageRef}
         onPointerDown={(e) => {
@@ -2191,7 +2201,10 @@ export const CenterStage = memo(function CenterStage({
 
           {/* Stage Helper Hint */}
           {viewMode === '3d' ? (
-            <p className="mt-3 mb-8 max-w-[min(92vw,560px)] whitespace-normal text-center bg-white border-2 border-black px-2.5 py-1 text-[10px] font-bold uppercase shadow-[2px_2px_0_0_#000]">
+            <p
+              data-testid="stage-hint"
+              className="mt-3 mb-8 max-w-[min(92vw,560px)] whitespace-normal text-center bg-white border-2 border-black px-2.5 py-1 text-[10px] font-bold uppercase shadow-[2px_2px_0_0_#000]"
+            >
               {effectiveAutoOrbit
                 ? 'AUTO-ORBIT ACTIVE — READY FOR CLEAN GIF / VIDEO CAPTURE'
                 : tiltLocked
@@ -2201,7 +2214,10 @@ export const CenterStage = memo(function CenterStage({
                     : 'MOVE CURSOR OVER CARD TO INSPECT FOIL · CLICK CARD TO LOCK ANGLE'}
             </p>
           ) : (
-            <p className="mt-2.5 mb-8 max-w-[min(92vw,100%)] whitespace-normal text-center text-[10px] font-bold uppercase text-black leading-relaxed">
+            <p
+              data-testid="stage-hint"
+              className="mt-2.5 mb-8 max-w-[min(92vw,100%)] whitespace-normal text-center text-[10px] font-bold uppercase text-black leading-relaxed"
+            >
               <span className="sm:hidden">TAP ELEMENT TO EDIT · DRAG TO MOVE</span>
               <span className="hidden sm:inline">
                 CLICK ELEMENT TO EDIT · DRAG TO MOVE · CTRL+WHEEL ZOOM ·{' '}
@@ -2210,6 +2226,14 @@ export const CenterStage = memo(function CenterStage({
             </p>
           )}
         </div>
+      </div>
+      {showQuickStart && onExpandQuickStart && onDismissQuickStart && (
+        <QuickStartCard
+          expanded={quickStartExpanded}
+          onExpand={onExpandQuickStart}
+          onDismiss={onDismissQuickStart}
+        />
+      )}
       </div>
 
       {viewMode === '3d' && foilColorsOpen && (

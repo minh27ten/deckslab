@@ -4,8 +4,11 @@ import {
   ChevronUp,
   Download,
   FolderOpen,
+  HelpCircle,
   Layers,
   Mail,
+  Maximize2,
+  Minimize2,
   Redo2,
   Save,
   Sparkles,
@@ -35,6 +38,9 @@ interface TopBarProps {
   onSaveJson: () => void;
   onLoadJsonClick: () => void;
   onOpenFeedback: () => void;
+  onOpenGuide: () => void;
+  isFullscreen: boolean;
+  onToggleFullscreen: () => void;
   onOpenRoadmap: () => void;
   onOpenProStudio?: () => void;
 }
@@ -59,6 +65,9 @@ export const TopBar = memo(function TopBar({
   onSaveJson,
   onLoadJsonClick,
   onOpenFeedback,
+  onOpenGuide,
+  isFullscreen,
+  onToggleFullscreen,
   onOpenRoadmap,
   onOpenProStudio,
 }: TopBarProps) {
@@ -434,6 +443,43 @@ export const TopBar = memo(function TopBar({
             <FolderOpen className="w-3.5 h-3.5 shrink-0" />
             <span className="xl:hidden">LOAD</span>
             <span className="hidden xl:inline">LOAD .JSON</span>
+          </button>
+
+          <button
+            type="button"
+            data-testid="topbar-guide-btn"
+            onClick={() => {
+              onOpenGuide();
+              setMobileMenuOpen(false);
+            }}
+            aria-label="Quick start guide"
+            title="Quick Start & Shortcuts (?)"
+            className="min-w-[26px] min-h-[26px] nb-btn-sm bg-white text-black hover:bg-[#FFF6B3] px-1.5 py-0.5 text-[10px] font-bold uppercase whitespace-nowrap cursor-pointer flex items-center justify-center"
+          >
+            <HelpCircle className="w-3.5 h-3.5 shrink-0" />
+          </button>
+
+          <button
+            type="button"
+            data-testid="topbar-fullscreen-btn"
+            onClick={() => {
+              onToggleFullscreen();
+              setMobileMenuOpen(false);
+            }}
+            aria-pressed={isFullscreen}
+            aria-label={isFullscreen ? 'Exit fullscreen' : 'Enter fullscreen'}
+            title={isFullscreen ? 'Exit fullscreen (Esc / F11)' : 'Fullscreen workspace (F11)'}
+            className={`min-w-[26px] min-h-[26px] nb-btn-sm px-1.5 py-0.5 text-[10px] font-bold uppercase whitespace-nowrap cursor-pointer flex items-center justify-center ${
+              isFullscreen
+                ? 'bg-[#FF2E93] text-black hover:bg-[#FFE600]'
+                : 'bg-white text-black hover:bg-[#FFF6B3]'
+            }`}
+          >
+            {isFullscreen ? (
+              <Minimize2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+            ) : (
+              <Maximize2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+            )}
           </button>
 
           <button

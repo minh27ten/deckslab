@@ -146,6 +146,7 @@ export const LeftSidebar = memo(function LeftSidebar({
   const [renamingPresetDraft, setRenamingPresetDraft] = useState('');
   const [sessionsOpen, setSessionsOpen] = useState(false);
   const [customPresetsOpen, setCustomPresetsOpen] = useState(false);
+  const [layersOpen, setLayersOpen] = useState(false);
   const [slotNameDraft, setSlotNameDraft] = useState('');
   const [customPresetName, setCustomPresetName] = useState('');
   const presetFileInputRef = useRef<HTMLInputElement | null>(null);
@@ -163,6 +164,12 @@ export const LeftSidebar = memo(function LeftSidebar({
   const ovDeleteBtnRefs = useRef<Record<string, HTMLButtonElement | null>>({});
   const ovToggleBtnRefs = useRef<Record<string, HTMLButtonElement | null>>({});
   const resetLayersBtnRef = useRef<HTMLButtonElement | null>(null);
+
+  useEffect(() => {
+    if (selection?.kind === 'overlay') {
+      setLayersOpen(true);
+    }
+  }, [selection?.kind]);
   const confirmTimerRef = useRef<number | null>(null);
   const overwriteTimerRef = useRef<number | null>(null);
   const deleteTimerRef = useRef<number | null>(null);
@@ -1111,26 +1118,44 @@ export const LeftSidebar = memo(function LeftSidebar({
           </div>
         </section>
 
-        {/* [02] LAYERS */}
+        {/* [02] LAYERS (collapsed by default) */}
         <section aria-labelledby="layers-heading">
-          <div className="bg-black text-[#FFE600] px-2 py-1 text-[11px] font-bold tracking-wider uppercase mb-1.5 flex flex-wrap items-center justify-between gap-1.5">
-            <h2 id="layers-heading" className="min-w-0 whitespace-nowrap">[02] LAYERS</h2>
-            <div className="flex items-center gap-1.5 shrink-0">
-              <span className="text-[10px] text-white">Z-ORDER</span>
-              <button
-                ref={resetLayersBtnRef}
-                type="button"
-                onClick={onResetLayers}
-                title="Reset layer order and visibility to default"
-                aria-label="Reset layers"
-                className="min-h-[24px] bg-white hover:bg-[#FFE600] text-black border border-black px-1.5 py-0.5 text-[10px] font-bold uppercase cursor-pointer flex items-center gap-0.5 leading-none"
-              >
-                <RotateCcw className="w-2.5 h-2.5" />
-                <span>RESET</span>
-              </button>
-            </div>
+          <div className="bg-black text-[#FFE600] px-2 py-1 text-[11px] font-bold tracking-wider uppercase mb-1.5 flex items-center justify-between gap-1.5">
+            <button
+              type="button"
+              onClick={() => setLayersOpen((v) => !v)}
+              aria-expanded={layersOpen}
+              data-testid="btn-toggle-layers"
+              className="flex-1 min-w-0 flex items-center gap-1 text-left cursor-pointer whitespace-nowrap"
+            >
+              {layersOpen ? (
+                <ChevronDown className="w-3 h-3 shrink-0" />
+              ) : (
+                <ChevronRight className="w-3 h-3 shrink-0" />
+              )}
+              <span id="layers-heading">
+                [02] LAYERS ({layers.length + overlays.length})
+              </span>
+            </button>
+            {layersOpen && (
+              <div className="flex items-center gap-1.5 shrink-0">
+                <span className="text-[10px] text-white">Z-ORDER</span>
+                <button
+                  ref={resetLayersBtnRef}
+                  type="button"
+                  onClick={onResetLayers}
+                  title="Reset layer order and visibility to default"
+                  aria-label="Reset layers"
+                  className="min-h-[24px] bg-white hover:bg-[#FFE600] text-black border border-black px-1.5 py-0.5 text-[10px] font-bold uppercase cursor-pointer flex items-center gap-0.5 leading-none"
+                >
+                  <RotateCcw className="w-2.5 h-2.5" />
+                  <span>RESET</span>
+                </button>
+              </div>
+            )}
           </div>
 
+          {layersOpen && (
           <ul className="space-y-1">
             {displayLayers.flatMap((layer, revIdx) => {
               const baseLayerNum = displayLayers.length - revIdx;
@@ -1410,6 +1435,7 @@ export const LeftSidebar = memo(function LeftSidebar({
               return nodes;
             })}
           </ul>
+          )}
         </section>
       </div>
     </aside>

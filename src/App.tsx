@@ -118,6 +118,7 @@ import {
 } from './core/workspaceStorage';
 import { preloadFontPairing, triggerDownloadBlob, useCardExporters } from './hooks/useCardExporters';
 import { useCustomPresets } from './hooks/useCustomPresets';
+import { useFullscreen } from './hooks/useFullscreen';
 import {
   clearDecodedImageCache,
   decodeImageUrl,
@@ -173,6 +174,14 @@ export default function App() {
   const [savedCustomRarities, setSavedCustomRarities] = useState<CustomRarityDef[]>(
     initPrefs.savedCustomRarities
   );
+  const [onboardingDismissed, setOnboardingDismissed] = useState<boolean>(
+    Boolean(initPrefs.onboardingDismissed)
+  );
+  const [quickStartExpanded, setQuickStartExpanded] = useState<boolean>(() =>
+    typeof window !== 'undefined' && typeof window.matchMedia === 'function'
+      ? window.matchMedia('(min-width: 1200px)').matches
+      : true
+  );
 
   // Ephemeral UI state
   const [roadmapOpen, setRoadmapOpen] = useState(false);
@@ -181,6 +190,18 @@ export default function App() {
   const [proStudioTab, setProStudioTab] = useState<ProStudioTabId>('batch');
   const [mobilePanel, setMobilePanel] = useState<MobilePanel>('stage');
   const [isMobileTabs, setIsMobileTabs] = useState<boolean>(isCompactViewport);
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return;
+    const mq = window.matchMedia('(min-width: 1200px)');
+    const onChange = () => {
+      if (!onboardingDismissed) {
+        setQuickStartExpanded(mq.matches);
+      }
+    };
+    mq.addEventListener?.('change', onChange);
+    return () => mq.removeEventListener?.('change', onChange);
+  }, [onboardingDismissed]);
   const [selection, setSelection] = useState<CanvasSelection>(null);
   const [inlineEditingIdState, setInlineEditingIdState] = useState<DraggableElementId | null>(null);
   const [textOverflowed, setTextOverflowed] = useState(false);
@@ -256,6 +277,7 @@ export default function App() {
       inspectorTab,
       activeSlotId,
       savedCustomRarities,
+      onboardingDismissed,
     }),
     [
       showGuides,
@@ -268,6 +290,7 @@ export default function App() {
       inspectorTab,
       activeSlotId,
       savedCustomRarities,
+      onboardingDismissed,
     ]
   );
   latestPrefsRef.current = currentPrefs;
@@ -277,6 +300,11 @@ export default function App() {
   const canRedo = future.length > 0;
 
   const { notice, setToastPaused, showNotice, clearNotice } = useNoticeToast();
+  const handleFullscreenFeedback = useCallback(
+    (msg: string) => showNotice('warn', msg),
+    [showNotice]
+  );
+  const { isFullscreen, toggleFullscreen } = useFullscreen(handleFullscreenFeedback);
 
   const commitCardUpdate = useCallback(
     (
@@ -2995,6 +3023,19 @@ export default function App() {
         onSaveJson={handleSaveJson}
         onLoadJsonClick={handleLoadJsonClick}
         onOpenFeedback={handleOpenFeedback}
+        onOpenGuide={() => {
+          if (onboardingDismissed || !quickStartExpanded) {
+            setOnboardingDismissed(false);
+            setQuickStartExpanded(true);
+            if (isMobileTabs) {
+              setMobilePanel('stage');
+            }
+          } else {
+            setOnboardingDismissed(true);
+          }
+        }}
+        isFullscreen={isFullscreen}
+        onToggleFullscreen={toggleFullscreen}
         onOpenRoadmap={handleOpenRoadmap}
         onOpenProStudio={IS_FULL_EDITION ? handleOpenProStudioDefault : undefined}
       />
@@ -3132,6 +3173,10 @@ export default function App() {
           textOverflowed={textOverflowed}
           truncatedFields={truncatedFields}
           onRenderReport={handleRenderReport}
+          showQuickStart={!onboardingDismissed}
+          quickStartExpanded={quickStartExpanded}
+          onExpandQuickStart={() => setQuickStartExpanded(true)}
+          onDismissQuickStart={() => setOnboardingDismissed(true)}
           className={mobilePanel === 'stage' ? 'flex' : 'hidden lg:flex'}
         />
 

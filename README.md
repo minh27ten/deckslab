@@ -55,4 +55,4 @@ Reference fixtures for supported import/upload slots live in `samples/` (`README
 
 [![As seen on Open Source Alternatives](https://www.opensourcealternatives.to/badge-osa.svg)](https://www.opensourcealternatives.to)
 
-<!-- slug: deckslab | edition: mini | version: v1.3.6 -->
+<!-- slug: deckslab | edition: mini | version: v1.3.7 -->
