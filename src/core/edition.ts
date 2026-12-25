@@ -7,7 +7,7 @@ export const APP_EDITION: AppEdition =
   typeof __APP_EDITION__ !== 'undefined' && __APP_EDITION__ === 'full' ? 'full' : 'mini';
 
 export const APP_VERSION: string =
-  typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ : '1.3.4';
+  typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ : '1.3.5';
 
 const MINI_BASE_DRAFT_VERSIONS = [
   'v0.14',
