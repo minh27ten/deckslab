@@ -1,4 +1,4 @@
-DECKSLAB v1.3.5 — OFFICIAL SAMPLE DATA & ASSET PACK
+DECKSLAB v1.3.6 — OFFICIAL SAMPLE DATA & ASSET PACK
 ====================================================================
 EN: Reference pack to inspect and prepare valid data structures & assets
     for every "Upload" / "Import" slot inside DeckSlab  (Mini Edition).

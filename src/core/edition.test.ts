@@ -25,12 +25,12 @@ import {
   WORKSPACE_SLOTS_SYNC_KEY,
 } from './edition';
 
-test('edition defaults cleanly to mini and v1.3.5 in non-bundled test runtime', () => {
+test('edition defaults cleanly to mini and v1.3.6 in non-bundled test runtime', () => {
   assert.equal(APP_EDITION, 'mini');
   assert.equal(IS_FULL_EDITION, false);
-  assert.equal(APP_VERSION, '1.3.5');
-  const patchMini = createEditionStorageConfig('mini', '1.3.5');
-  const patchFull = createEditionStorageConfig('full', '1.3.5');
+  assert.equal(APP_VERSION, '1.3.6');
+  const patchMini = createEditionStorageConfig('mini', '1.3.6');
+  const patchFull = createEditionStorageConfig('full', '1.3.6');
   assert.equal(patchMini.draftStorageKey, 'deckslab:v1.3:draft');
   assert.equal(patchFull.draftStorageKey, 'deckslab:v1.3:pro:draft');
   assert.ok(patchMini.legacyDraftStorageKeys.includes('deckslab:v1.2:draft'));
