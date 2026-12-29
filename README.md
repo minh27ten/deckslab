@@ -16,7 +16,7 @@ This repository publishes the standalone **DeckSlab Mini (Core)** source code un
 
 - **Live Browser App & Downloads:** https://minh27ten.itch.io/deckslab
 - **GitHub Releases (Offline HTML & ZIP):** https://github.com/minh27ten/deckslab/releases
-- **Launch Demo Video:** https://www.youtube.com/watch?v=hjZWOLh3oIk
+- **Launch Demo Video:** https://www.youtube.com/watch?v=xVHaMujfW74
 - **Repository:** https://github.com/minh27ten/deckslab
 - **Creator Hub:** https://minh27ten.itch.io/tools
 - **Support (Async):** `minh27ten@gmail.com`
