@@ -389,7 +389,7 @@ export function useCardExporters({
     if (typeof ClipboardItem === 'undefined' || !navigator.clipboard?.write) {
       showNotice(
         'err',
-        'Clipboard image copy is unavailable in this browser/offline context — use EXPORT 300 DPI PNG instead.'
+        'Clipboard image copy is unavailable in this browser/offline context. Use EXPORT 300 DPI PNG instead.'
       );
       return;
     }
@@ -447,10 +447,10 @@ export function useCardExporters({
       showNotice(
         'err',
         renderError && isSecurityDomError(renderError)
-          ? 'Export blocked by tainted SVG/image security — replace external SVG and retry.'
+          ? 'Export blocked by tainted SVG/image security. Replace external SVG and retry.'
           : renderError
             ? 'PNG render failed (canvas memory or browser limit exceeded).'
-            : 'Clipboard write blocked in this browser/sandbox — use EXPORT 300 DPI PNG instead.'
+            : 'Clipboard write blocked in this browser/sandbox. Use EXPORT 300 DPI PNG instead.'
       );
     } finally {
       await blobPromise.catch(() => {});
@@ -508,14 +508,14 @@ export function useCardExporters({
       if (!blob) {
         showNotice(
           'err',
-          'WebP export failed (canvas memory or encoder limit exceeded) — try EXPORT 300 DPI PNG.'
+          'WebP export failed (canvas memory or encoder limit exceeded). Try EXPORT 300 DPI PNG.'
         );
         return;
       }
       if (blob.type !== 'image/webp') {
         showNotice(
           'err',
-          'WebP encoding is not supported in this browser — use EXPORT 300 DPI PNG.'
+          'WebP encoding is not supported in this browser. Use EXPORT 300 DPI PNG.'
         );
         return;
       }

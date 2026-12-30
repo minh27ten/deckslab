@@ -74,7 +74,7 @@ function EffectColorInput({
       onChange={(e) => onChange(e.target.value.toUpperCase())}
       onBlur={onCommit}
       onKeyUp={onCommit}
-      className="w-6 h-5 border border-black bg-white cursor-pointer"
+      className="w-6 h-6 min-w-[24px] min-h-[24px] border border-black bg-white cursor-pointer"
     />
   );
 }
@@ -622,7 +622,7 @@ export const StyleTab = memo(function StyleTab({
             {onUpdateBleedPreset && (
               <div className="pt-1 border-t border-black space-y-1">
                 <div className="flex items-center justify-between gap-1">
-                  <span className="text-[10px] font-bold uppercase">PRINT BLEED SPEC (POD)</span>
+                  <span className="text-[10px] font-bold uppercase" title="Print-on-Demand bleed preset">PRINT BLEED (POD)</span>
                   <span className="text-[10px] font-bold tabular-nums bg-white border border-black px-1">
                     +{formatSpec.bleedMm}mm · {formatSpec.bleedWidthPx}×{formatSpec.bleedHeightPx}px
                   </span>
@@ -663,7 +663,7 @@ export const StyleTab = memo(function StyleTab({
                   data-testid="toggle-corner-mask"
                   checked={showCornerMask}
                   onChange={onToggleCornerMask}
-                  className="w-4 h-4 accent-[#FF2E93] cursor-pointer shrink-0"
+                  className="nb-checkbox cursor-pointer shrink-0"
                 />
               </label>
             )}
@@ -729,7 +729,7 @@ export const StyleTab = memo(function StyleTab({
                   onChange={(e) =>
                     onUpdateCustomSize({ lockAspect: e.target.checked }, { discrete: true })
                   }
-                  className="w-3 h-3 accent-[#FF2E93]"
+                  className="nb-checkbox"
                 />
                 <span>LOCK RATIO</span>
               </label>
@@ -1528,39 +1528,41 @@ export const StyleTab = memo(function StyleTab({
                   />
                 </div>
 
-                <div className="grid grid-cols-3 gap-1.5">
-                  <label className="text-[10px] font-bold uppercase space-y-0.5 tabular-nums">
-                    <span>OFF X ({shadowOffX})</span>
-                    <input
-                      type="range"
-                      min={-8}
-                      max={8}
-                      step={1}
-                      value={shadowOffX}
-                      onChange={(e) => patchFx({ shadowOffsetX: Number(e.target.value) }, 'style:textEffect:shadowOffsetX')}
-                      onPointerUp={() => onCommitInlineEdit()}
-                      onBlur={() => onCommitInlineEdit()}
-                      onKeyUp={(e) => handleRangeKeyUpCommit(e, onCommitInlineEdit)}
-                      className="nb-range"
-                    />
-                  </label>
-                  <label className="text-[10px] font-bold uppercase space-y-0.5 tabular-nums">
-                    <span>OFF Y ({shadowOffY})</span>
-                    <input
-                      type="range"
-                      min={-8}
-                      max={8}
-                      step={1}
-                      value={shadowOffY}
-                      onChange={(e) => patchFx({ shadowOffsetY: Number(e.target.value) }, 'style:textEffect:shadowOffsetY')}
-                      onPointerUp={() => onCommitInlineEdit()}
-                      onBlur={() => onCommitInlineEdit()}
-                      onKeyUp={(e) => handleRangeKeyUpCommit(e, onCommitInlineEdit)}
-                      className="nb-range"
-                    />
-                  </label>
-                  <label className="text-[10px] font-bold uppercase space-y-0.5 tabular-nums">
-                    <span>BLUR ({shadowBlur})</span>
+                <div className="space-y-1.5">
+                  <div className="grid grid-cols-2 gap-1.5">
+                    <label className="text-[10px] font-bold uppercase flex flex-col gap-0.5 tabular-nums">
+                      <span>OFF X ({shadowOffX}PX)</span>
+                      <input
+                        type="range"
+                        min={-8}
+                        max={8}
+                        step={1}
+                        value={shadowOffX}
+                        onChange={(e) => patchFx({ shadowOffsetX: Number(e.target.value) }, 'style:textEffect:shadowOffsetX')}
+                        onPointerUp={() => onCommitInlineEdit()}
+                        onBlur={() => onCommitInlineEdit()}
+                        onKeyUp={(e) => handleRangeKeyUpCommit(e, onCommitInlineEdit)}
+                        className="nb-range"
+                      />
+                    </label>
+                    <label className="text-[10px] font-bold uppercase flex flex-col gap-0.5 tabular-nums">
+                      <span>OFF Y ({shadowOffY}PX)</span>
+                      <input
+                        type="range"
+                        min={-8}
+                        max={8}
+                        step={1}
+                        value={shadowOffY}
+                        onChange={(e) => patchFx({ shadowOffsetY: Number(e.target.value) }, 'style:textEffect:shadowOffsetY')}
+                        onPointerUp={() => onCommitInlineEdit()}
+                        onBlur={() => onCommitInlineEdit()}
+                        onKeyUp={(e) => handleRangeKeyUpCommit(e, onCommitInlineEdit)}
+                        className="nb-range"
+                      />
+                    </label>
+                  </div>
+                  <label className="text-[10px] font-bold uppercase flex flex-col gap-0.5 tabular-nums">
+                    <span>BLUR ({shadowBlur}PX)</span>
                     <input
                       type="range"
                       min={0}
@@ -1581,18 +1583,18 @@ export const StyleTab = memo(function StyleTab({
         </div>
       </InspectorSection>
 
-      {/* 4. Multi-Layer Foil & Sparkle (3D Preview Only) */}
+      {/* 4. Multi-Layer Foil & Sparkle (3D + Snapshot + optional Pro 2D Bake) */}
       <InspectorSection
         title="FOIL & SPARKLE"
         icon={<Sparkles className="w-3.5 h-3.5 shrink-0" />}
-        badge="3D PREVIEW ONLY"
+        badge="3D + SNAPSHOT"
         defaultOpen={viewMode === '3d'}
         autoOpenWhen={viewMode === '3d'}
       >
         {viewMode === '2d' && (
           <div className="bg-[#FFF6B3] border border-black p-1.5 flex items-center justify-between gap-2">
             <span className="text-[10px] font-bold uppercase">
-              Foil renders in 3D view &amp; Snapshot PNG.
+              3D view, Snapshot PNG &amp; optional Pro 2D Bake.
             </span>
             <button
               type="button"
@@ -1628,7 +1630,7 @@ export const StyleTab = memo(function StyleTab({
             type="checkbox"
             checked={card.style.showCostBadge}
             onChange={(e) => onUpdateStyle({ showCostBadge: e.target.checked })}
-            className="w-4 h-4 accent-[#FF2E93] cursor-pointer"
+            className="nb-checkbox cursor-pointer"
           />
         </label>
 
@@ -1640,7 +1642,7 @@ export const StyleTab = memo(function StyleTab({
               type="checkbox"
               checked={card.style.showRarityBadge}
               onChange={(e) => onUpdateStyle({ showRarityBadge: e.target.checked })}
-              className="w-4 h-4 accent-[#FF2E93] cursor-pointer shrink-0"
+              className="nb-checkbox cursor-pointer shrink-0"
             />
           </label>
           {card.style.showRarityBadge && rarityHostLayerHidden && (
@@ -1668,7 +1670,7 @@ export const StyleTab = memo(function StyleTab({
               type="checkbox"
               checked={card.style.showStatsFooter}
               onChange={(e) => onUpdateStyle({ showStatsFooter: e.target.checked })}
-              className="w-4 h-4 accent-[#FF2E93] cursor-pointer shrink-0"
+              className="nb-checkbox cursor-pointer shrink-0"
             />
           </label>
           {statsLayerHidden && (

@@ -54,6 +54,52 @@
     outline-offset: 2px;
   }
 
+  input[type="color"] {
+    padding: 0;
+  }
+
+  input[type="color"]::-webkit-color-swatch-wrapper {
+    padding: 0;
+  }
+
+  input[type="color"]::-webkit-color-swatch {
+    border: none;
+  }
+
+  input[type="color"]::-moz-color-swatch {
+    border: none;
+  }
+
+  input[type="checkbox"].nb-checkbox {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 16px;
+    height: 16px;
+    border: 2px solid #000000;
+    background: #FFFFFF;
+    cursor: pointer;
+    display: inline-grid;
+    place-content: center;
+    flex-shrink: 0;
+  }
+
+  input[type="checkbox"].nb-checkbox:checked {
+    background: #FF2E93;
+  }
+
+  input[type="checkbox"].nb-checkbox:checked::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    background: #000000;
+  }
+
+  input[type="checkbox"].nb-checkbox:disabled {
+    background: #FFF6B3;
+    border-style: dashed;
+    cursor: not-allowed;
+  }
+
   [data-testid="card-stage-wrapper"] :focus-visible,
   .bg-white :focus-visible,
   .bg-\[\#FFF6B3\] :focus-visible {
@@ -136,7 +182,7 @@
   .nb-btn {
     border: 3px solid #000000;
     box-shadow: 4px 4px 0 0 #000000;
-    transition: transform 80ms linear, box-shadow 80ms linear, background-color 80ms linear;
+    transition: transform 80ms linear, box-shadow 80ms linear;
   }
 
   .nb-btn:hover:not(:disabled) {
@@ -152,7 +198,7 @@
   .nb-btn-sm {
     border: 2px solid #000000;
     box-shadow: 3px 3px 0 0 #000000;
-    transition: transform 80ms linear, box-shadow 80ms linear, background-color 80ms linear;
+    transition: transform 80ms linear, box-shadow 80ms linear;
   }
 
   .nb-btn-sm:hover:not(:disabled) {
@@ -171,6 +217,7 @@
     appearance: none;
     width: 100%;
     height: 14px;
+    margin: 4px 0;
     background: #FFFFFF;
     border: 2px solid #000000;
     cursor: pointer;
@@ -235,9 +282,11 @@ input[type="range"].nb-range:disabled::-moz-range-thumb {
 }
 
 /* Custom Neo-Brutalist Scrollbar */
-.nb-scroll {
-  scrollbar-width: thin;
-  scrollbar-color: #000000 #FFF6B3;
+@supports not selector(::-webkit-scrollbar) {
+  .nb-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: #000000 #FFF6B3;
+  }
 }
 
 .nb-scroll::-webkit-scrollbar {
@@ -252,6 +301,12 @@ input[type="range"].nb-range:disabled::-moz-range-thumb {
 
 .nb-scroll::-webkit-scrollbar-track:horizontal {
   background: #FFF6B3;
+  border-top: 2px solid #000000;
+}
+
+.nb-scroll::-webkit-scrollbar-corner {
+  background: #FFF6B3;
+  border-left: 2px solid #000000;
   border-top: 2px solid #000000;
 }
 

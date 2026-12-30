@@ -379,7 +379,7 @@ export function ColorField({
       </div>
       {onOpacityChange && (
         <div className="mt-1">
-          <div className="flex justify-between text-[10px] font-bold uppercase tabular-nums">
+          <div className="flex justify-between text-[10px] font-bold uppercase mb-0.5 tabular-nums">
             <label htmlFor={`${id}-opacity`}>{opacityLabel}</label>
             <span>{Math.round(opacity ?? 100)}%</span>
           </div>

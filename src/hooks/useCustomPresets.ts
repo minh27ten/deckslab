@@ -134,7 +134,7 @@ export function useCustomPresets({
           saveCustomPresets(nextList)
             .then((ok) => {
               if (!ok) {
-                showNotice('err', 'Browser storage full — custom preset kept in session memory only.');
+                showNotice('err', 'Browser storage full: custom preset kept in session memory only.');
               }
             })
             .catch(() => {
@@ -166,7 +166,7 @@ export function useCustomPresets({
         saveCustomPresets(nextList)
           .then((ok) => {
             if (!ok) {
-              showNotice('err', 'Browser storage full — custom preset kept in session memory only.');
+              showNotice('err', 'Browser storage full: custom preset kept in session memory only.');
             }
           })
           .catch(() => {
@@ -307,10 +307,10 @@ export function useCustomPresets({
       if (presetsLoadedRef.current && presetsLoadOkRef.current) {
         saveCustomPresets(nextList)
           .then((ok) => {
-            if (!ok) showNotice('err', 'Browser storage full — imported preset kept in memory only.');
+            if (!ok) showNotice('err', 'Browser storage full: imported preset kept in memory only.');
           })
           .catch(() => {
-            showNotice('err', 'Browser storage full — imported preset kept in memory only.');
+            showNotice('err', 'Browser storage full: imported preset kept in memory only.');
           });
       }
       const firstPreset = imported[0];
@@ -344,7 +344,7 @@ export function useCustomPresets({
         details.push(`${unsafeReport.strippedUnsafeSvgCount} unsafe SVG stripped`);
       }
       if (!presetsLoadOkRef.current) {
-        details.push('session only — preset storage failed to load');
+        details.push('session only: preset storage failed to load');
       }
       const isWarn =
         evictedCount > 0 || unsafeReport.strippedUnsafeSvgCount > 0 || !presetsLoadOkRef.current;

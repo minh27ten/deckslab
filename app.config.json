@@ -4,5 +4,5 @@
   "edition": "mini",
   "outDir": "dist",
   "filename": "DeckSlab-Mini.html",
-  "titleTemplate": "DeckSlab v{{version}} — Offline Visual Card &amp; Deck Workbench"
+  "titleTemplate": "DeckSlab v{{version}} - Offline Visual Card &amp; Deck Workbench"
 }

@@ -754,12 +754,12 @@ export const ContentTab = memo(function ContentTab({
           )}
           {customRarityOpen && isReservedNewRarity && (
             <p className="text-[10px] font-bold uppercase text-[#B8005C]">
-              Reserved built-in rarity name — choose a different custom name.
+              Reserved built-in rarity name: choose a different custom name.
             </p>
           )}
           {customRarityOpen && isDuplicateCustomRarity && (
             <p className="text-[10px] font-bold uppercase text-[#B8005C]">
-              Duplicate rarity name — choose a unique name.
+              Duplicate rarity name: choose a unique name.
             </p>
           )}
           {card.customRarities.length > 0 && (
@@ -884,10 +884,10 @@ export const ContentTab = memo(function ContentTab({
               title="Wrap selection in inline color markup ([#HEX]...[/])"
               aria-label="Insert inline color markup"
               className={`min-w-[24px] min-h-[24px] border-2 border-black px-1.5 py-0.5 text-[10px] font-bold cursor-pointer ${
-                colorPickerOpen ? 'bg-[#FF2E93] text-black' : 'bg-white hover:bg-[#FFE600] text-black'
+                colorPickerOpen ? 'bg-[#FFE600] text-black' : 'bg-white hover:bg-[#FFE600] text-black'
               }`}
             >
-              [C]
+              COLOR
             </button>
           </div>
         </div>
@@ -943,8 +943,67 @@ export const ContentTab = memo(function ContentTab({
           </div>
         )}
 
+        <textarea
+          ref={textareaRef}
+          id="field-description"
+          rows={5}
+          maxLength={4000}
+          value={card.content.description}
+          onFocus={(e) => syncDescCaretFromEl(e.currentTarget)}
+          onClick={(e) => syncDescCaretFromEl(e.currentTarget)}
+          onSelect={(e) => syncDescCaretFromEl(e.currentTarget)}
+          onKeyUp={(e) => syncDescCaretFromEl(e.currentTarget)}
+          onKeyDown={handleDescriptionKeyDown}
+          onChange={(e) => {
+            const el = e.currentTarget;
+            const prevText = card.content.description;
+            const nextText = e.target.value;
+            if (nextText !== prevText) {
+              const now = Date.now();
+              const caretNow = el.selectionStart ?? nextText.length;
+              const deltaLen = nextText.length - prevText.length;
+              const prevCaret = Math.max(
+                0,
+                Math.min(prevText.length, caretNow - Math.max(0, deltaLen))
+              );
+              if (lastManualDescEditAtRef.current === 0 || now - lastManualDescEditAtRef.current > 450) {
+                descBatchSeqRef.current += 1;
+                pushDescUndo(prevText, prevCaret, prevCaret);
+              }
+              lastManualDescEditAtRef.current = now;
+            }
+            pendingLocalInsertRef.current = true;
+            setDescLimitWarning(null);
+            syncDescCaretFromEl(el);
+            onUpdateContent(
+              { description: nextText },
+              { coalesceKey: `content:description:${descBatchSeqRef.current}` }
+            );
+          }}
+          className="w-full min-h-[96px] bg-white border-2 border-black p-1.5 text-xs leading-snug focus:bg-[#FFF6B3] resize-y"
+        />
+        {descLimitWarning && (
+          <p role="status" className="text-[10px] font-bold uppercase text-[#B8005C] mt-0.5">
+            {descLimitWarning}
+          </p>
+        )}
+        <p className="text-[10px] font-bold text-black mt-0.5 mb-1.5">
+          **bold** · *italic* · ***both*** · - bullet · <code className="whitespace-nowrap">---</code> rule · \*escape
+        </p>
+
+        {textOverflowed && (
+          <div
+            role="alert"
+            data-testid="inspector-overflow-warning"
+            className="mb-1.5 bg-[#FF2E93] text-black border-2 border-black px-2 py-1 text-[10px] font-bold uppercase flex items-center gap-1.5"
+          >
+            <AlertTriangle className="w-3.5 h-3.5 shrink-0" />
+            <span>TEXT OVERFLOWS CARD BOX - SHORTEN COPY TO PREVENT CLIPPING</span>
+          </div>
+        )}
+
         {/* 20 Built-in Vector Icon Insert Buttons + Custom Icons */}
-        <div className="mb-1.5 p-1 bg-[#FFF6B3] border-2 border-black space-y-1">
+        <div className="p-1 bg-[#FFF6B3] border-2 border-black space-y-1">
           <div className="flex items-center justify-between gap-1">
             <span className="text-[10px] font-bold uppercase text-black">
               ICONS ({INLINE_ICON_KEYS.length}
@@ -1074,7 +1133,7 @@ export const ContentTab = memo(function ContentTab({
             role="group"
             aria-label="Inline Icon Insert Bar"
             data-testid="builtin-icon-grid"
-            className="grid grid-cols-3 xl:grid-cols-4 gap-1"
+            className="grid grid-cols-[repeat(auto-fill,minmax(72px,1fr))] gap-1"
           >
             {INLINE_ICON_KEYS.map((iconKey) => (
               <button
@@ -1115,7 +1174,7 @@ export const ContentTab = memo(function ContentTab({
                       onClick={() => insertInlineToken(ic.key)}
                       title={
                         isFailed
-                          ? `Insert {${ic.key}} (${ic.label}) — image decode failed`
+                          ? `Insert {${ic.key}} (${ic.label}): image decode failed`
                           : `Insert {${ic.key}} (${ic.label})`
                       }
                       className="min-h-[24px] px-1.5 py-0.5 text-[10px] font-bold flex items-center gap-1 hover:bg-[#FFE600] cursor-pointer"
@@ -1146,7 +1205,7 @@ export const ContentTab = memo(function ContentTab({
                       title={
                         confirming
                           ? usedInDesc
-                            ? `Custom icon {${ic.key}} is used in description text — click again to delete`
+                            ? `Custom icon {${ic.key}} is used in description text - click again to delete`
                             : `Click again to delete {${ic.key}}`
                           : `Delete custom icon {${ic.key}}`
                       }
@@ -1177,65 +1236,6 @@ export const ContentTab = memo(function ContentTab({
             </div>
           )}
         </div>
-
-        <textarea
-          ref={textareaRef}
-          id="field-description"
-          rows={4}
-          maxLength={4000}
-          value={card.content.description}
-          onFocus={(e) => syncDescCaretFromEl(e.currentTarget)}
-          onClick={(e) => syncDescCaretFromEl(e.currentTarget)}
-          onSelect={(e) => syncDescCaretFromEl(e.currentTarget)}
-          onKeyUp={(e) => syncDescCaretFromEl(e.currentTarget)}
-          onKeyDown={handleDescriptionKeyDown}
-          onChange={(e) => {
-            const el = e.currentTarget;
-            const prevText = card.content.description;
-            const nextText = e.target.value;
-            if (nextText !== prevText) {
-              const now = Date.now();
-              const caretNow = el.selectionStart ?? nextText.length;
-              const deltaLen = nextText.length - prevText.length;
-              const prevCaret = Math.max(
-                0,
-                Math.min(prevText.length, caretNow - Math.max(0, deltaLen))
-              );
-              if (lastManualDescEditAtRef.current === 0 || now - lastManualDescEditAtRef.current > 450) {
-                descBatchSeqRef.current += 1;
-                pushDescUndo(prevText, prevCaret, prevCaret);
-              }
-              lastManualDescEditAtRef.current = now;
-            }
-            pendingLocalInsertRef.current = true;
-            setDescLimitWarning(null);
-            syncDescCaretFromEl(el);
-            onUpdateContent(
-              { description: nextText },
-              { coalesceKey: `content:description:${descBatchSeqRef.current}` }
-            );
-          }}
-          className="w-full bg-white border-2 border-black p-1.5 text-xs leading-snug focus:bg-[#FFF6B3] resize-y"
-        />
-        {descLimitWarning && (
-          <p role="status" className="text-[10px] font-bold uppercase text-[#B8005C] mt-0.5">
-            {descLimitWarning}
-          </p>
-        )}
-        <p className="text-[10px] font-bold text-black mt-0.5">
-          **bold** · *italic* · ***both*** · - bullet · <code className="whitespace-nowrap">---</code> rule · \*escape
-        </p>
-
-        {textOverflowed && (
-          <div
-            role="alert"
-            data-testid="inspector-overflow-warning"
-            className="mt-1 bg-[#FF2E93] text-black border-2 border-black px-2 py-1 text-[10px] font-bold uppercase flex items-center gap-1.5"
-          >
-            <AlertTriangle className="w-3.5 h-3.5 shrink-0" />
-            <span>TEXT OVERFLOWS CARD BOX — SHORTEN COPY TO PREVENT CLIPPING</span>
-          </div>
-        )}
       </div>
 
       {/* Dual Stats Row + Per-Stat Alignment */}

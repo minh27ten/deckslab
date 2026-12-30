@@ -13,6 +13,7 @@ import { CenterStage } from './components/CenterStage';
 import { FeedbackModal } from './components/FeedbackModal';
 import { LeftSidebar } from './components/LeftSidebar';
 import { ProRoadmapModal } from './components/ProRoadmapModal';
+import { QuickStartCard } from './components/QuickStartCard';
 import { RightInspector } from './components/RightInspector';
 import { TopBar } from './components/TopBar';
 import {
@@ -177,11 +178,7 @@ export default function App() {
   const [onboardingDismissed, setOnboardingDismissed] = useState<boolean>(
     Boolean(initPrefs.onboardingDismissed)
   );
-  const [quickStartExpanded, setQuickStartExpanded] = useState<boolean>(() =>
-    typeof window !== 'undefined' && typeof window.matchMedia === 'function'
-      ? window.matchMedia('(min-width: 1200px)').matches
-      : true
-  );
+  const [onboardingForced, setOnboardingForced] = useState<boolean>(false);
 
   // Ephemeral UI state
   const [roadmapOpen, setRoadmapOpen] = useState(false);
@@ -192,16 +189,23 @@ export default function App() {
   const [isMobileTabs, setIsMobileTabs] = useState<boolean>(isCompactViewport);
 
   useEffect(() => {
-    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return;
-    const mq = window.matchMedia('(min-width: 1200px)');
-    const onChange = () => {
-      if (!onboardingDismissed) {
-        setQuickStartExpanded(mq.matches);
+    if (onboardingDismissed || roadmapOpen || feedbackOpen || proStudioOpen) return;
+    const onEscape = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape' || e.defaultPrevented || e.isComposing || e.keyCode === 229) return;
+      if (
+        inlineEditingIdRef.current !== null ||
+        Boolean((document.activeElement as HTMLElement | null)?.closest?.('[data-testid="canvas-inline-editor"]'))
+      ) {
+        return;
       }
+      const tag = (e.target as HTMLElement | null)?.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+      setOnboardingDismissed(true);
+      setOnboardingForced(false);
     };
-    mq.addEventListener?.('change', onChange);
-    return () => mq.removeEventListener?.('change', onChange);
-  }, [onboardingDismissed]);
+    window.addEventListener('keydown', onEscape);
+    return () => window.removeEventListener('keydown', onEscape);
+  }, [onboardingDismissed, roadmapOpen, feedbackOpen, proStudioOpen]);
   const [selection, setSelection] = useState<CanvasSelection>(null);
   const [inlineEditingIdState, setInlineEditingIdState] = useState<DraggableElementId | null>(null);
   const [textOverflowed, setTextOverflowed] = useState(false);
@@ -1522,7 +1526,7 @@ export default function App() {
       if (!alreadyOnCard && existingCardRarities.length >= MAX_CUSTOM_RARITIES) {
         showNotice(
           'err',
-          `Custom rarity limit (${MAX_CUSTOM_RARITIES}) reached — delete an unused rarity first.`
+          `Custom rarity limit (${MAX_CUSTOM_RARITIES}) reached. Delete an unused rarity first.`
         );
         return;
       }
@@ -1610,7 +1614,7 @@ export default function App() {
         return { ok: false, error: msg };
       }
       if ((latestCardRef.current.customIcons ?? []).length >= MAX_CUSTOM_ICONS) {
-        const msg = `Custom icon limit (${MAX_CUSTOM_ICONS}) reached — delete an unused icon first.`;
+        const msg = `Custom icon limit (${MAX_CUSTOM_ICONS}) reached. Delete an unused icon first.`;
         showNotice('err', msg);
         return { ok: false, error: msg };
       }
@@ -1630,7 +1634,7 @@ export default function App() {
           MAX_EMBEDDED_ASSET_CHARS
         ) {
           const msg =
-            'Adding this icon would exceed the 96 MB card asset budget — remove unused media first.';
+            'Adding this icon would exceed the 96 MB card asset budget. Remove unused media first.';
           showNotice('err', msg);
           return { ok: false, error: msg };
         }
@@ -1791,7 +1795,7 @@ export default function App() {
       if (current.overlays.length >= MAX_IMAGE_OVERLAYS) {
         showNotice(
           'err',
-          `Composite overlay limit (${MAX_IMAGE_OVERLAYS}) reached — remove a layer first.`
+          `Composite overlay limit (${MAX_IMAGE_OVERLAYS}) reached. Remove a layer first.`
         );
         return null;
       }
@@ -2211,7 +2215,7 @@ export default function App() {
       if (room === 0) {
         showNotice(
           'err',
-          `Composite overlay limit (${MAX_IMAGE_OVERLAYS}) reached — remove a layer first.`
+          `Composite overlay limit (${MAX_IMAGE_OVERLAYS}) reached. Remove a layer first.`
         );
         return;
       }
@@ -2293,7 +2297,7 @@ export default function App() {
         if (liveRoom === 0) {
           showNotice(
             'err',
-            `Composite overlay limit (${MAX_IMAGE_OVERLAYS}) reached — remove a layer first.`
+            `Composite overlay limit (${MAX_IMAGE_OVERLAYS}) reached. Remove a layer first.`
           );
           return;
         }
@@ -2522,7 +2526,7 @@ export default function App() {
           } else if (validated.newerSchemaVersion) {
             showNotice(
               'warn',
-              `Loaded card from newer schema v${validated.newerSchemaVersion} — some fields may not appear in v${APP_VERSION}.`
+              `Loaded card from newer schema v${validated.newerSchemaVersion}. Some fields may not appear in v${APP_VERSION}.`
             );
           } else {
             showNotice(
@@ -3024,14 +3028,12 @@ export default function App() {
         onLoadJsonClick={handleLoadJsonClick}
         onOpenFeedback={handleOpenFeedback}
         onOpenGuide={() => {
-          if (onboardingDismissed || !quickStartExpanded) {
+          if (onboardingDismissed) {
             setOnboardingDismissed(false);
-            setQuickStartExpanded(true);
-            if (isMobileTabs) {
-              setMobilePanel('stage');
-            }
+            setOnboardingForced(true);
           } else {
             setOnboardingDismissed(true);
+            setOnboardingForced(false);
           }
         }}
         isFullscreen={isFullscreen}
@@ -3039,6 +3041,16 @@ export default function App() {
         onOpenRoadmap={handleOpenRoadmap}
         onOpenProStudio={IS_FULL_EDITION ? handleOpenProStudioDefault : undefined}
       />
+
+      {!onboardingDismissed && (
+        <QuickStartCard
+          forceVisible={onboardingForced}
+          onDismiss={() => {
+            setOnboardingDismissed(true);
+            setOnboardingForced(false);
+          }}
+        />
+      )}
 
       {/* Narrow Screen (<1024px) Panel Switcher */}
       <div
@@ -3173,10 +3185,6 @@ export default function App() {
           textOverflowed={textOverflowed}
           truncatedFields={truncatedFields}
           onRenderReport={handleRenderReport}
-          showQuickStart={!onboardingDismissed}
-          quickStartExpanded={quickStartExpanded}
-          onExpandQuickStart={() => setQuickStartExpanded(true)}
-          onDismissQuickStart={() => setOnboardingDismissed(true)}
           className={mobilePanel === 'stage' ? 'flex' : 'hidden lg:flex'}
         />
 

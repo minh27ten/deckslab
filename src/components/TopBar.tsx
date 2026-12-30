@@ -137,7 +137,7 @@ export const TopBar = memo(function TopBar({
       ref={headerRef}
       className={`relative shrink-0 bg-[#FFE600] border-b-[3px] border-black px-1.5 sm:px-2 py-1 lg:py-1.5 flex flex-wrap ${
         IS_FULL_EDITION ? 'min-[1440px]:flex-nowrap' : 'xl:flex-nowrap'
-      } items-center justify-between gap-1 lg:gap-1.5 z-30`}
+      } items-center justify-between gap-x-1 gap-y-1.5 lg:gap-1.5 z-30`}
     >
       {/* Row 1 Left: Brand Lockup */}
       <div className="order-1 flex items-center shrink-0">
@@ -181,26 +181,25 @@ export const TopBar = memo(function TopBar({
           </select>
         </div>
 
-        {/* Desktop Undo / Redo lives alongside Format on sm+ */}
-        <div className="hidden sm:flex border-2 border-black bg-white shadow-[2px_2px_0_0_#000] shrink-0">
+        {/* Desktop Undo / Redo standalone buttons (no double dashed-in-solid border) */}
+        <div className="hidden sm:flex items-center gap-1 shrink-0">
           <button
             type="button"
             onClick={onUndo}
             disabled={!canUndo}
             title="Undo (Ctrl+Z)"
             aria-label="Undo"
-            className="min-w-[24px] min-h-[24px] px-1.5 py-0.5 text-black border-2 border-transparent enabled:hover:bg-[#FFF6B3] disabled:bg-[#FFF6B3] disabled:text-black disabled:border-black disabled:border-dashed disabled:cursor-not-allowed cursor-pointer flex items-center justify-center"
+            className="min-w-[24px] min-h-[24px] nb-btn-sm bg-white px-1.5 py-0.5 text-black enabled:hover:bg-[#FFF6B3] disabled:bg-[#FFF6B3] disabled:text-black disabled:border-black disabled:border-dashed disabled:shadow-none disabled:cursor-not-allowed cursor-pointer flex items-center justify-center"
           >
             <Undo2 className="w-3.5 h-3.5" />
           </button>
-          <span aria-hidden="true" className="w-[2px] bg-black self-stretch shrink-0" />
           <button
             type="button"
             onClick={onRedo}
             disabled={!canRedo}
             title="Redo (Ctrl+Y)"
             aria-label="Redo"
-            className="min-w-[24px] min-h-[24px] px-1.5 py-0.5 text-black border-2 border-transparent enabled:hover:bg-[#FFF6B3] disabled:bg-[#FFF6B3] disabled:text-black disabled:border-black disabled:border-dashed disabled:cursor-not-allowed cursor-pointer flex items-center justify-center"
+            className="min-w-[24px] min-h-[24px] nb-btn-sm bg-white px-1.5 py-0.5 text-black enabled:hover:bg-[#FFF6B3] disabled:bg-[#FFF6B3] disabled:text-black disabled:border-black disabled:border-dashed disabled:shadow-none disabled:cursor-not-allowed cursor-pointer flex items-center justify-center"
           >
             <Redo2 className="w-3.5 h-3.5" />
           </button>
@@ -215,9 +214,9 @@ export const TopBar = memo(function TopBar({
           title={
             is3D
               ? 'Print guides are available in 2D Edit mode'
-              : 'Toggle visual print guides (Bleed / Trim / Safe / Die-Cut) — never baked into PNG export'
+              : 'Toggle visual print guides (Bleed / Trim / Safe / Die-Cut) - never baked into PNG export'
           }
-          className={`hidden sm:flex min-h-[26px] nb-btn-sm px-1.5 py-0.5 text-[10px] min-[1440px]:text-[10.5px] font-bold uppercase whitespace-nowrap items-center gap-1 disabled:bg-[#FFF6B3] disabled:text-black disabled:border-black disabled:line-through disabled:shadow-none disabled:cursor-not-allowed ${
+          className={`hidden sm:flex min-h-[26px] nb-btn-sm px-1.5 py-0.5 text-[10px] min-[1440px]:text-[10.5px] font-bold uppercase whitespace-nowrap items-center gap-1 disabled:bg-[#FFF6B3] disabled:text-black disabled:border-black disabled:border-dashed disabled:shadow-none disabled:cursor-not-allowed ${
             showGuides && !is3D
               ? 'bg-black text-[#FFE600] cursor-pointer'
               : 'bg-white text-black hover:bg-[#FFF6B3] cursor-pointer'
@@ -242,7 +241,7 @@ export const TopBar = memo(function TopBar({
             type="button"
             onClick={() => onViewModeChange('2d')}
             aria-pressed={viewMode === '2d'}
-            className={`min-h-[24px] px-1.5 py-0.5 text-[10px] min-[1440px]:text-[10.5px] font-bold uppercase whitespace-nowrap cursor-pointer border-r-2 border-black transition-colors ${
+            className={`min-h-[24px] px-1.5 py-0.5 text-[10px] min-[1440px]:text-[10.5px] font-bold uppercase whitespace-nowrap cursor-pointer border-r-2 border-black ${
               viewMode === '2d'
                 ? 'bg-black text-[#FFE600]'
                 : 'bg-white text-black hover:bg-[#FFF6B3]'
@@ -254,7 +253,7 @@ export const TopBar = memo(function TopBar({
             type="button"
             onClick={() => onViewModeChange('3d')}
             aria-pressed={viewMode === '3d'}
-            className={`min-h-[24px] px-1.5 py-0.5 text-[10px] min-[1440px]:text-[10.5px] font-bold uppercase whitespace-nowrap cursor-pointer flex items-center gap-1 transition-colors ${
+            className={`min-h-[24px] px-1.5 py-0.5 text-[10px] min-[1440px]:text-[10.5px] font-bold uppercase whitespace-nowrap cursor-pointer flex items-center gap-1 ${
               viewMode === '3d'
                 ? 'bg-[#FF2E93] text-black'
                 : 'bg-white text-black hover:bg-[#FFF6B3]'
@@ -270,25 +269,24 @@ export const TopBar = memo(function TopBar({
       {/* Row 1 Right on <640px / Right Actions on >=640px */}
       <div className="order-2 sm:order-3 min-w-0 max-w-full flex items-center gap-1 lg:gap-1.5 shrink-0">
         {/* Mobile Undo / Redo on Row 1 */}
-        <div className="flex sm:hidden border-2 border-black bg-white shadow-[2px_2px_0_0_#000] shrink-0">
+        <div className="flex sm:hidden items-center gap-1 shrink-0">
           <button
             type="button"
             onClick={onUndo}
             disabled={!canUndo}
             title="Undo (Ctrl+Z)"
             aria-label="Undo"
-            className="min-w-[24px] min-h-[24px] px-1 py-0.5 text-black border-2 border-transparent enabled:hover:bg-[#FFF6B3] disabled:bg-[#FFF6B3] disabled:text-black disabled:border-black disabled:border-dashed disabled:cursor-not-allowed cursor-pointer flex items-center justify-center"
+            className="min-w-[24px] min-h-[24px] nb-btn-sm bg-white px-1 py-0.5 text-black enabled:hover:bg-[#FFF6B3] disabled:bg-[#FFF6B3] disabled:text-black disabled:border-black disabled:border-dashed disabled:shadow-none disabled:cursor-not-allowed cursor-pointer flex items-center justify-center"
           >
             <Undo2 className="w-3.5 h-3.5" />
           </button>
-          <span aria-hidden="true" className="w-[2px] bg-black self-stretch shrink-0" />
           <button
             type="button"
             onClick={onRedo}
             disabled={!canRedo}
             title="Redo (Ctrl+Y)"
             aria-label="Redo"
-            className="min-w-[24px] min-h-[24px] px-1 py-0.5 text-black border-2 border-transparent enabled:hover:bg-[#FFF6B3] disabled:bg-[#FFF6B3] disabled:text-black disabled:border-black disabled:border-dashed disabled:cursor-not-allowed cursor-pointer flex items-center justify-center"
+            className="min-w-[24px] min-h-[24px] nb-btn-sm bg-white px-1 py-0.5 text-black enabled:hover:bg-[#FFF6B3] disabled:bg-[#FFF6B3] disabled:text-black disabled:border-black disabled:border-dashed disabled:shadow-none disabled:cursor-not-allowed cursor-pointer flex items-center justify-center"
           >
             <Redo2 className="w-3.5 h-3.5" />
           </button>
@@ -302,7 +300,7 @@ export const TopBar = memo(function TopBar({
             type="checkbox"
             checked={includeBleed}
             onChange={onToggleBleed}
-            className="w-3.5 h-3.5 accent-[#FF2E93] cursor-pointer"
+            className="nb-checkbox cursor-pointer"
           />
           <span className="whitespace-nowrap hidden 2xl:inline">+{headerSpec.bleedMm}mm Bleed</span>
           <span className="whitespace-nowrap 2xl:hidden">+Bleed</span>
@@ -377,7 +375,7 @@ export const TopBar = memo(function TopBar({
               type="checkbox"
               checked={includeBleed}
               onChange={onToggleBleed}
-              className="w-3.5 h-3.5 accent-[#FF2E93] cursor-pointer"
+              className="nb-checkbox cursor-pointer"
             />
             <span className="whitespace-nowrap">+{headerSpec.bleedMm}mm Bleed</span>
           </label>
@@ -397,9 +395,9 @@ export const TopBar = memo(function TopBar({
             title={
               is3D
                 ? 'Print guides are available in 2D Edit mode'
-                : 'Toggle visual print guides (Bleed / Trim / Safe / Die-Cut) — never baked into PNG export'
+                : 'Toggle visual print guides (Bleed / Trim / Safe / Die-Cut) - never baked into PNG export'
             }
-            className={`sm:hidden min-h-[26px] nb-btn-sm px-2 py-0.5 text-[10px] font-bold uppercase whitespace-nowrap flex items-center gap-1 disabled:bg-[#FFF6B3] disabled:text-black disabled:border-black disabled:line-through disabled:shadow-none disabled:cursor-not-allowed ${
+            className={`sm:hidden min-h-[26px] nb-btn-sm px-2 py-0.5 text-[10px] font-bold uppercase whitespace-nowrap flex items-center gap-1 disabled:bg-[#FFF6B3] disabled:text-black disabled:border-black disabled:border-dashed disabled:shadow-none disabled:cursor-not-allowed ${
               showGuides && !is3D ? 'bg-black text-[#FFE600]' : 'bg-white text-black'
             }`}
           >
@@ -419,10 +417,10 @@ export const TopBar = memo(function TopBar({
             }}
             title="Save current card state as .JSON (Ctrl+S)"
             aria-label="Save .JSON"
-            className="min-h-[26px] nb-btn-sm bg-white text-black hover:bg-[#FFF6B3] px-1.5 py-0.5 text-[10px] 2xl:text-[10.5px] font-bold uppercase whitespace-nowrap cursor-pointer flex items-center gap-1"
+            className="min-w-[26px] min-h-[26px] nb-btn-sm bg-white text-black hover:bg-[#FFF6B3] px-1.5 py-0.5 text-[10px] 2xl:text-[10.5px] font-bold uppercase whitespace-nowrap cursor-pointer flex items-center justify-center gap-1"
           >
             <Save className="w-3.5 h-3.5 shrink-0" />
-            <span className="xl:hidden">SAVE</span>
+            <span className="sm:hidden lg:inline xl:hidden">SAVE</span>
             <span className="hidden xl:inline">SAVE .JSON</span>
           </button>
 
@@ -438,48 +436,11 @@ export const TopBar = memo(function TopBar({
             }}
             title="Load a saved DeckSlab .JSON card file"
             aria-label="Load .JSON"
-            className="min-h-[26px] nb-btn-sm bg-white text-black hover:bg-[#FFF6B3] px-1.5 py-0.5 text-[10px] 2xl:text-[10.5px] font-bold uppercase whitespace-nowrap cursor-pointer flex items-center gap-1"
+            className="min-w-[26px] min-h-[26px] nb-btn-sm bg-white text-black hover:bg-[#FFF6B3] px-1.5 py-0.5 text-[10px] 2xl:text-[10.5px] font-bold uppercase whitespace-nowrap cursor-pointer flex items-center justify-center gap-1"
           >
             <FolderOpen className="w-3.5 h-3.5 shrink-0" />
-            <span className="xl:hidden">LOAD</span>
+            <span className="sm:hidden lg:inline xl:hidden">LOAD</span>
             <span className="hidden xl:inline">LOAD .JSON</span>
-          </button>
-
-          <button
-            type="button"
-            data-testid="topbar-guide-btn"
-            onClick={() => {
-              onOpenGuide();
-              setMobileMenuOpen(false);
-            }}
-            aria-label="Quick start guide"
-            title="Quick Start & Shortcuts (?)"
-            className="min-w-[26px] min-h-[26px] nb-btn-sm bg-white text-black hover:bg-[#FFF6B3] px-1.5 py-0.5 text-[10px] font-bold uppercase whitespace-nowrap cursor-pointer flex items-center justify-center"
-          >
-            <HelpCircle className="w-3.5 h-3.5 shrink-0" />
-          </button>
-
-          <button
-            type="button"
-            data-testid="topbar-fullscreen-btn"
-            onClick={() => {
-              onToggleFullscreen();
-              setMobileMenuOpen(false);
-            }}
-            aria-pressed={isFullscreen}
-            aria-label={isFullscreen ? 'Exit fullscreen' : 'Enter fullscreen'}
-            title={isFullscreen ? 'Exit fullscreen (Esc / F11)' : 'Fullscreen workspace (F11)'}
-            className={`min-w-[26px] min-h-[26px] nb-btn-sm px-1.5 py-0.5 text-[10px] font-bold uppercase whitespace-nowrap cursor-pointer flex items-center justify-center ${
-              isFullscreen
-                ? 'bg-[#FF2E93] text-black hover:bg-[#FFE600]'
-                : 'bg-white text-black hover:bg-[#FFF6B3]'
-            }`}
-          >
-            {isFullscreen ? (
-              <Minimize2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-            ) : (
-              <Maximize2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-            )}
           </button>
 
           <button
@@ -528,6 +489,43 @@ export const TopBar = memo(function TopBar({
             <span className="2xl:hidden">
               {IS_FULL_EDITION ? 'PRO' : 'FEATURES'}
             </span>
+          </button>
+
+          <button
+            type="button"
+            data-testid="topbar-guide-btn"
+            onClick={() => {
+              onOpenGuide();
+              setMobileMenuOpen(false);
+            }}
+            aria-label="Quick start guide"
+            title="Toggle Quick Start & Shortcuts"
+            className="min-w-[26px] min-h-[26px] nb-btn-sm bg-white text-black hover:bg-[#FFF6B3] px-1.5 py-0.5 text-[10px] font-bold uppercase whitespace-nowrap cursor-pointer flex items-center justify-center"
+          >
+            <HelpCircle className="w-3.5 h-3.5 shrink-0" />
+          </button>
+
+          <button
+            type="button"
+            data-testid="topbar-fullscreen-btn"
+            onClick={() => {
+              onToggleFullscreen();
+              setMobileMenuOpen(false);
+            }}
+            aria-pressed={isFullscreen}
+            aria-label={isFullscreen ? 'Exit fullscreen' : 'Enter fullscreen'}
+            title={isFullscreen ? 'Exit fullscreen (Esc / F11)' : 'Fullscreen workspace (F11)'}
+            className={`min-w-[26px] min-h-[26px] nb-btn-sm px-1.5 py-0.5 text-[10px] font-bold uppercase whitespace-nowrap cursor-pointer flex items-center justify-center ${
+              isFullscreen
+                ? 'bg-[#FFE600] text-black hover:bg-black hover:text-[#FFE600]'
+                : 'bg-white text-black hover:bg-[#FFF6B3]'
+            }`}
+          >
+            {isFullscreen ? (
+              <Minimize2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+            ) : (
+              <Maximize2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+            )}
           </button>
         </div>
       </div>

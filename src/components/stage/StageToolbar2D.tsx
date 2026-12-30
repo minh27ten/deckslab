@@ -164,10 +164,10 @@ export function StageToolbar2D({
       </div>
 
       <div className="flex items-center gap-1 text-[10px] font-bold tabular-nums">
-        <span className="hidden min-[1440px]:inline">
+        <span className="hidden lg:inline whitespace-nowrap">
           EXPORT: {exportDims.width}×{exportDims.height} PX @ 300 DPI
         </span>
-        <span className="inline min-[1440px]:hidden text-[10px] text-black whitespace-nowrap">
+        <span className="inline lg:hidden text-[10px] text-black whitespace-nowrap">
           {exportDims.width}×{exportDims.height}
         </span>
         <button

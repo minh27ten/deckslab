@@ -88,8 +88,8 @@ export const ProRoadmapModal = memo(function ProRoadmapModal({
   const headingTitle = IS_FULL_EDITION
     ? PRO_EDITION_TITLE
     : allReady
-      ? 'DECKSLAB PRO — OFFLINE FULL EDITION'
-      : 'DECKSLAB PRO — OFFLINE PRO FEATURES';
+      ? 'DECKSLAB PRO - OFFLINE FULL EDITION'
+      : 'DECKSLAB PRO - OFFLINE PRO FEATURES';
   const subtitle = IS_FULL_EDITION
     ? PRO_EDITION_SUBTITLE
     : 'NO SUBSCRIPTIONS. NO CLOUD LOCK-IN. NO WATERMARKS EVER.';
@@ -124,7 +124,7 @@ export const ProRoadmapModal = memo(function ProRoadmapModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-3"
+      className="fixed inset-0 z-50 bg-black/45 flex items-center justify-center p-3"
       onMouseDown={(e) => {
         backdropMouseDownRef.current = e.target === e.currentTarget;
       }}
@@ -204,7 +204,7 @@ export const ProRoadmapModal = memo(function ProRoadmapModal({
                 telemetry, zero watermarks, and full 300 DPI PNG exports.{' '}
                 {allReady ? 'The offline' : 'The upcoming offline'}{' '}
                 <strong>DeckSlab Pro</strong> edition is built for indie studios shipping full
-                decks—sold as a single one-time purchase.
+                decks as a single one-time purchase.
               </>
             )}
           </p>
@@ -257,7 +257,7 @@ export const ProRoadmapModal = memo(function ProRoadmapModal({
           <div className="bg-white border-2 border-black px-2.5 py-1.5 text-[10px] font-bold uppercase text-black flex flex-wrap items-center justify-between gap-2">
             <span>
               SHORTCUTS: CTRL+Z UNDO · CTRL+Y REDO · CTRL+S SAVE .JSON · CTRL+V PASTE IMG ·
-              CTRL+0/+/- OR CTRL+WHEEL ZOOM
+              CTRL+0/+/- OR CTRL+WHEEL ZOOM · CTRL+D DUPLICATE · DEL DELETE · [ / ] CYCLE
               {IS_FULL_EDITION ? ' · CTRL+SHIFT+D DECK STUDIO' : ''}
             </span>
             <span>
@@ -282,7 +282,7 @@ export const ProRoadmapModal = memo(function ProRoadmapModal({
                 ) : (
                   <Copy className="w-3.5 h-3.5" />
                 )}
-                <span>{copyState === 'copied' ? 'COPIED EMAIL' : SUPPORT_EMAIL}</span>
+                <span className="normal-case">{copyState === 'copied' ? 'COPIED EMAIL' : SUPPORT_EMAIL}</span>
               </button>
               {copyState === 'manual' && (
                 <div className="flex items-center gap-1">
@@ -310,7 +310,7 @@ export const ProRoadmapModal = memo(function ProRoadmapModal({
             </div>
             {copyState === 'manual' && (
               <p className="text-[10px] font-bold text-[#B8005C]">
-                Clipboard blocked — select and copy email above.
+                Clipboard blocked: select and copy email above.
               </p>
             )}
           </div>

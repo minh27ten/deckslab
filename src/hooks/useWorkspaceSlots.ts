@@ -92,7 +92,7 @@ export function useWorkspaceSlots({
               : `Saved session: ${meta.name}`
           );
         } else if (seq === slotSaveSeqRef.current) {
-          showNotice('err', 'Browser storage full — use SAVE .JSON instead.');
+          showNotice('err', 'Browser storage full: use SAVE .JSON instead.');
         }
       } catch {
         if (seq === slotSaveSeqRef.current) {

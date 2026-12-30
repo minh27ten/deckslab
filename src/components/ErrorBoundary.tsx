@@ -264,8 +264,8 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
         if (idbTimedOut || idbAssetMissing) {
           this.setState({
             backupStatus: idbTimedOut
-              ? `Backup exported (${filename}) — WARNING: IndexedDB timed out after 1.5s, some stored assets may be omitted.`
-              : `Backup exported (${filename}) — WARNING: Some IndexedDB-stored assets could not be recovered.`,
+              ? `Backup exported (${filename}) - WARNING: IndexedDB timed out after 1.5s, some stored assets may be omitted.`
+              : `Backup exported (${filename}) - WARNING: Some IndexedDB-stored assets could not be recovered.`,
           });
         }
       } else {
@@ -312,7 +312,7 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
         backupStatus: prev.backupStatus && prev.backupStatus.includes(filename)
           ? prev.backupStatus
           : idbTimedOut
-            ? `Backup exported (${filename}) — WARNING: IndexedDB timed out after 1.5s, some stored assets may be omitted.`
+            ? `Backup exported (${filename}) - WARNING: IndexedDB timed out after 1.5s, some stored assets may be omitted.`
             : `Backup exported: ${filename}`,
       }));
     } catch {

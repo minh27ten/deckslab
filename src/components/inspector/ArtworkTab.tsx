@@ -456,10 +456,10 @@ export const ArtworkTab = memo(function ArtworkTab({
                 disabled={!isCustomArtwork}
                 onClick={() => onUpdateArtwork({ fit })}
                 aria-pressed={card.artwork.fit === fit}
-                className={`min-h-[24px] py-1 text-[11px] font-bold uppercase border-r-2 last:border-r-0 border-black disabled:bg-[#FFF6B3] disabled:text-black disabled:border-dashed disabled:cursor-not-allowed ${
+                className={`min-h-[24px] py-1 text-[11px] font-bold uppercase border-r-2 last:border-r-0 border-black disabled:cursor-not-allowed ${
                   card.artwork.fit === fit
-                    ? 'bg-black text-[#FFE600] cursor-pointer'
-                    : 'bg-white text-black hover:bg-[#FFF6B3] cursor-pointer'
+                    ? 'bg-black text-[#FFE600] disabled:bg-black disabled:text-[#FFE600] disabled:border-dashed cursor-pointer'
+                    : 'bg-white text-black hover:bg-[#FFF6B3] disabled:bg-[#FFF6B3] disabled:text-black disabled:border-dashed cursor-pointer'
                 }`}
               >
                 {fit}
@@ -499,9 +499,12 @@ export const ArtworkTab = memo(function ArtworkTab({
         </div>
 
         <div className="space-y-2 border-t-2 border-black pt-2">
+          <p className="text-[10px] font-bold uppercase text-black">
+            ART PAN (OR DRAG CANVAS)
+          </p>
           <div>
             <div className="flex justify-between text-[10px] font-bold uppercase mb-1 tabular-nums">
-              <label htmlFor="art-pan-x">PAN X (OR DRAG CANVAS)</label>
+              <label htmlFor="art-pan-x">PAN X</label>
               <span>{card.artwork.panX}%</span>
             </div>
             <input
@@ -812,7 +815,7 @@ export const ArtworkTab = memo(function ArtworkTab({
                   type="checkbox"
                   checked={card.customFrame.enabled}
                   onChange={(e) => onUpdateCustomFrame({ enabled: e.target.checked })}
-                  className="w-3.5 h-3.5 accent-[#FF2E93]"
+                  className="nb-checkbox"
                 />
               </label>
               <label
@@ -828,7 +831,7 @@ export const ArtworkTab = memo(function ArtworkTab({
                   onChange={(e) =>
                     onUpdateCustomFrame({ hidePresetFrame: e.target.checked })
                   }
-                  className="w-3.5 h-3.5 accent-[#FF2E93] disabled:cursor-not-allowed"
+                  className="nb-checkbox disabled:cursor-not-allowed"
                 />
               </label>
             </div>
@@ -851,7 +854,7 @@ export const ArtworkTab = memo(function ArtworkTab({
                 data-testid="custom-frame-scale-bleed"
                 checked={card.customFrame.scaleToBleed}
                 onChange={(e) => onUpdateCustomFrame({ scaleToBleed: e.target.checked })}
-                className="w-3.5 h-3.5 accent-[#FF2E93] disabled:cursor-not-allowed"
+                className="nb-checkbox disabled:cursor-not-allowed"
               />
             </label>
 

@@ -802,7 +802,7 @@ export function useDraftPersistence({
           : 'large artwork (>1.5 MB)';
       showNotice(
         'err',
-        `Saved ${labelList} could not be restored in this storage context — re-upload or use SAVE .JSON.`
+        `Saved ${labelList} could not be restored in this storage context. Re-upload or use SAVE .JSON.`
       );
       missingHydratedDomainsRef.current = [];
     }
@@ -1110,7 +1110,7 @@ export function useDraftPersistence({
               localQuotaWarnedRef.current = true;
               showNotice(
                 'err',
-                'Browser local storage is full — some asset metadata could not persist across reload. Use SAVE .JSON.'
+                'Browser local storage is full: some asset metadata could not persist across reload. Use SAVE .JSON.'
               );
             }
           } else {
@@ -1126,7 +1126,7 @@ export function useDraftPersistence({
           localQuotaWarnedRef.current = true;
           showNotice(
             'err',
-            'Browser local storage is full or restricted — use SAVE .JSON to avoid losing edits.'
+            'Browser local storage is full or restricted. Use SAVE .JSON to avoid losing edits.'
           );
         }
       }
@@ -1170,7 +1170,7 @@ export function useDraftPersistence({
               idbQuotaWarnedRef.current = true;
               showNotice(
                 'err',
-                'IndexedDB storage unavailable — large images may not persist across reload. Use SAVE .JSON.'
+                'IndexedDB storage unavailable: large images may not persist across reload. Use SAVE .JSON.'
               );
             }
           }
@@ -1497,7 +1497,7 @@ export function useDraftPersistence({
         iconsReadWarnedRef.current = true;
         showNotice(
           'warn',
-          'Custom icon library did not load from storage — icon changes are session-only until storage is available.'
+          'Custom icon library did not load from storage: icon changes are session-only until storage is available.'
         );
       }
       return;

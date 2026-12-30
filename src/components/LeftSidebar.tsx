@@ -434,7 +434,7 @@ export const LeftSidebar = memo(function LeftSidebar({
                 ) : (
                   <ChevronRight className="w-3 h-3 shrink-0" />
                 )}
-                <FolderClock className="w-3 h-3 shrink-0" />
+                <FolderClock className="w-3.5 h-3.5 shrink-0" />
                 <span className="whitespace-nowrap">
                   [00] SESSIONS ({workspaceSlots.length}/{MAX_WORKSPACE_SLOTS})
                 </span>
@@ -452,7 +452,7 @@ export const LeftSidebar = memo(function LeftSidebar({
                       ? `Click again to overwrite session "${activeSlot.name}"`
                       : `Update active session "${activeSlot.name}"`
                     : atSlotLimit && confirmEvictSlot
-                      ? `Session limit (${MAX_WORKSPACE_SLOTS}/${MAX_WORKSPACE_SLOTS}) full — click again to save & remove oldest`
+                      ? `Session limit (${MAX_WORKSPACE_SLOTS}/${MAX_WORKSPACE_SLOTS}) full: click again to save & remove oldest`
                       : 'Save current card as a named session slot'
               }
               className={`min-h-[24px] px-1.5 py-0.5 text-[10px] font-bold uppercase cursor-pointer flex items-center gap-0.5 shrink-0 disabled:bg-[#FFF6B3] disabled:text-black disabled:border-dashed disabled:shadow-none disabled:cursor-wait ${
@@ -521,7 +521,7 @@ export const LeftSidebar = memo(function LeftSidebar({
                     isSavingSlot
                       ? 'Saving session...'
                       : atSlotLimit && confirmEvictSlot
-                        ? `Session limit (${MAX_WORKSPACE_SLOTS}/${MAX_WORKSPACE_SLOTS}) reached — click again to remove oldest`
+                        ? `Session limit (${MAX_WORKSPACE_SLOTS}/${MAX_WORKSPACE_SLOTS}) reached: click again to remove oldest`
                         : 'Create a new saved session slot'
                   }
                   className="min-h-[24px] bg-[#FF2E93] hover:bg-black hover:text-[#FFE600] text-black border border-black px-1.5 py-0.5 text-[10px] font-bold uppercase cursor-pointer shrink-0 disabled:bg-[#FFF6B3] disabled:text-black disabled:border-dashed disabled:shadow-none disabled:cursor-wait"
@@ -689,7 +689,7 @@ export const LeftSidebar = memo(function LeftSidebar({
             <span className="text-[10px] text-white shrink-0">{PRESET_ORDER.length} STYLES</span>
           </div>
 
-          <div className="grid grid-cols-2 gap-1.5" data-testid="builtin-preset-grid">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-2 gap-1.5" data-testid="builtin-preset-grid">
             {PRESET_ORDER.map((presetId) => {
               const preset = CARD_PRESETS[presetId];
               const isSelected = activePreset === presetId && !activeCustomPresetId;
@@ -697,7 +697,7 @@ export const LeftSidebar = memo(function LeftSidebar({
                 <button
                   key={presetId}
                   type="button"
-                  title={`${preset.name} — ${preset.description}`}
+                  title={`${preset.name} - ${preset.description}`}
                   onClick={() => onSelectPreset(presetId)}
                   aria-pressed={isSelected}
                   className={`w-full text-left p-1.5 border-2 border-black cursor-pointer transition-transform ${
@@ -761,7 +761,7 @@ export const LeftSidebar = memo(function LeftSidebar({
                   }}
                   title={
                     atCustomPresetLimit && confirmEvictPresetAction === 'import'
-                      ? `Preset limit (${MAX_CUSTOM_PRESETS}/${MAX_CUSTOM_PRESETS}) full — click again to import & remove oldest`
+                      ? `Preset limit (${MAX_CUSTOM_PRESETS}/${MAX_CUSTOM_PRESETS}) full: click again to import & remove oldest`
                       : 'Import custom preset .json file'
                   }
                   className={`min-h-[24px] text-black border border-black px-1 py-0.5 text-[10px] font-bold uppercase cursor-pointer flex items-center gap-0.5 ${
@@ -783,7 +783,7 @@ export const LeftSidebar = memo(function LeftSidebar({
                   onClick={handleHeaderSaveCustomPreset}
                   title={
                     atCustomPresetLimit && confirmEvictPresetAction === 'save'
-                      ? `Preset limit (${MAX_CUSTOM_PRESETS}/${MAX_CUSTOM_PRESETS}) full — click again to save & remove oldest`
+                      ? `Preset limit (${MAX_CUSTOM_PRESETS}/${MAX_CUSTOM_PRESETS}) full: click again to save & remove oldest`
                       : customPresetsOpen
                         ? 'Save current style, format, custom frame & foil as a personal preset'
                         : 'Open personal presets & name a new preset'
@@ -1084,11 +1084,11 @@ export const LeftSidebar = memo(function LeftSidebar({
                   }`}
                 >
                   <RotateCcw className="w-2.5 h-2.5" />
-                  <span>{confirmReset ? 'SURE?' : 'RESET'}</span>
+                  <span>{confirmReset ? 'SURE?' : 'RESET ALL'}</span>
                 </button>
               </div>
             </div>
-            <div className="space-y-1">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-1">
               {SAMPLE_CARDS.map((sample) => {
                 const isActive = activeSampleId === sample.id;
                 return (
@@ -1120,26 +1120,27 @@ export const LeftSidebar = memo(function LeftSidebar({
 
         {/* [02] LAYERS (collapsed by default) */}
         <section aria-labelledby="layers-heading">
-          <div className="bg-black text-[#FFE600] px-2 py-1 text-[11px] font-bold tracking-wider uppercase mb-1.5 flex items-center justify-between gap-1.5">
-            <button
-              type="button"
-              onClick={() => setLayersOpen((v) => !v)}
-              aria-expanded={layersOpen}
-              data-testid="btn-toggle-layers"
-              className="flex-1 min-w-0 flex items-center gap-1 text-left cursor-pointer whitespace-nowrap"
-            >
-              {layersOpen ? (
-                <ChevronDown className="w-3 h-3 shrink-0" />
-              ) : (
-                <ChevronRight className="w-3 h-3 shrink-0" />
-              )}
-              <span id="layers-heading">
-                [02] LAYERS ({layers.length + overlays.length})
-              </span>
-            </button>
+          <div className="bg-black text-[#FFE600] px-2 py-1 text-[11px] font-bold tracking-wider uppercase mb-1.5 flex items-center justify-between gap-1.5 min-w-0">
+            <h2 id="layers-heading" className="flex-1 min-w-0">
+              <button
+                type="button"
+                onClick={() => setLayersOpen((v) => !v)}
+                aria-expanded={layersOpen}
+                data-testid="btn-toggle-layers"
+                className="w-full min-h-[24px] min-w-0 flex items-center gap-1 text-left cursor-pointer overflow-hidden"
+              >
+                {layersOpen ? (
+                  <ChevronDown className="w-3 h-3 shrink-0" />
+                ) : (
+                  <ChevronRight className="w-3 h-3 shrink-0" />
+                )}
+                <span className="truncate">
+                  [02] LAYERS ({layers.length + overlays.length})
+                </span>
+              </button>
+            </h2>
             {layersOpen && (
               <div className="flex items-center gap-1.5 shrink-0">
-                <span className="text-[10px] text-white">Z-ORDER</span>
                 <button
                   ref={resetLayersBtnRef}
                   type="button"
@@ -1171,14 +1172,13 @@ export const LeftSidebar = memo(function LeftSidebar({
                   <li
                     key={`ov-${ov.id}`}
                     data-testid={`layer-overlay-item-${ov.id}`}
-                    style={isOvSelected && !ov.visible ? { borderLeftStyle: 'solid' } : undefined}
                     className={`ml-3 border-2 px-1.5 py-0.5 flex items-center justify-between gap-1 ${
                       ov.visible
                         ? isOvSelected
-                          ? 'bg-[#FFE600] border-black border-l-[6px] border-l-[#FF2E93] text-black'
+                          ? 'bg-[#FFE600] border-black shadow-[inset_4px_0_0_0_#FF2E93] text-black'
                           : 'bg-[#FFF6B3] border-black text-black'
                         : isOvSelected
-                          ? 'bg-[#FFF6B3] border-dashed border-black border-l-[6px] border-l-[#FF2E93] text-black'
+                          ? 'bg-[#FFF6B3] border-dashed border-black shadow-[inset_4px_0_0_0_#FF2E93] text-black'
                           : 'bg-white border-dashed border-black text-black'
                     }`}
                   >
@@ -1207,7 +1207,7 @@ export const LeftSidebar = memo(function LeftSidebar({
                         onClick={() => onSelectOverlay?.(ov.id)}
                         aria-pressed={isOvSelected}
                         title={`Select overlay ${ov.name} on canvas`}
-                        className={`min-w-0 flex-1 text-left px-1 py-0.5 text-[10px] font-bold truncate cursor-pointer ${
+                        className={`min-w-0 min-h-[24px] flex-1 text-left px-1 py-0.5 text-[10px] font-bold truncate cursor-pointer flex items-center ${
                           ov.visible ? '' : 'line-through'
                         }`}
                       >
@@ -1333,14 +1333,13 @@ export const LeftSidebar = memo(function LeftSidebar({
               nodes.push(
               <li
                 key={layer.id}
-                style={isHighlighted && !layer.visible ? { borderLeftStyle: 'solid' } : undefined}
                 className={`border-2 px-1.5 py-0.5 flex items-center justify-between gap-1.5 ${
                   layer.visible
                     ? isHighlighted
-                      ? 'bg-[#FFF6B3] border-black border-l-[6px] border-l-[#FF2E93] text-black'
+                      ? 'bg-[#FFF6B3] border-black shadow-[inset_4px_0_0_0_#FF2E93] text-black'
                       : 'bg-white border-black text-black'
                     : isHighlighted
-                      ? 'bg-[#FFF6B3] border-dashed border-black border-l-[6px] border-l-[#FF2E93] text-black'
+                      ? 'bg-[#FFF6B3] border-dashed border-black shadow-[inset_4px_0_0_0_#FF2E93] text-black'
                       : 'bg-white border-dashed border-black text-black'
                 }`}
               >
@@ -1372,7 +1371,7 @@ export const LeftSidebar = memo(function LeftSidebar({
                     onClick={() => onSelectLayer?.(layer.id)}
                     aria-pressed={isHighlighted}
                     title={`Select ${layer.label} on canvas`}
-                    className={`min-w-0 flex-1 text-left px-1 py-0.5 text-[10px] font-bold truncate cursor-pointer hover:underline ${layer.visible ? '' : 'line-through'}`}
+                    className={`min-w-0 min-h-[24px] flex-1 text-left px-1 py-0.5 text-[10px] font-bold truncate cursor-pointer hover:underline flex items-center ${layer.visible ? '' : 'line-through'}`}
                   >
                     {layer.label}
                   </button>

@@ -128,7 +128,7 @@ export const FeedbackModal = memo(function FeedbackModal({
       ? `${cardFormat} (${customSize.widthMm}x${customSize.heightMm}mm)`
       : cardFormat;
   const fullSubject = sanitizeUnicodeForUri(
-    `DeckSlab v${APP_VERSION} (${editionLabel}) — [${category}]${subject.trim() ? `: ${subject.trim()}` : ''}`
+    `DeckSlab v${APP_VERSION} (${editionLabel}) - [${category}]${subject.trim() ? `: ${subject.trim()}` : ''}`
   );
   const bodyLines = [
     `Category: ${category}`,
@@ -178,7 +178,7 @@ export const FeedbackModal = memo(function FeedbackModal({
       return { url: full, truncated: activeSubject !== fullSubject };
     }
 
-    const suffix = '\r\n\r\n[...truncated — use COPY REPORT for full details]';
+    const suffix = '\r\n\r\n[...truncated - use COPY REPORT for full details]';
     let lo = 0;
     let hi = rawMailBody.length;
     while (lo < hi) {
@@ -243,7 +243,7 @@ export const FeedbackModal = memo(function FeedbackModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-3"
+      className="fixed inset-0 z-50 bg-black/45 flex items-center justify-center p-3"
       onMouseDown={(e) => {
         backdropMouseDownRef.current = e.target === e.currentTarget;
       }}
@@ -274,7 +274,7 @@ export const FeedbackModal = memo(function FeedbackModal({
               </h2>
             </div>
             <p className="text-[10.5px] font-bold text-black mt-0.5">
-              100% ASYNC TEXT SUPPORT · {SUPPORT_EMAIL}
+              100% ASYNC TEXT SUPPORT · <span className="normal-case">{SUPPORT_EMAIL}</span>
             </p>
           </div>
           <button
@@ -339,7 +339,7 @@ export const FeedbackModal = memo(function FeedbackModal({
 
           <div>
             <label htmlFor="feedback-message" className="block text-[10px] font-bold uppercase mb-1">
-              DETAILS (ZERO TELEMETRY — ONLY SENT IF YOU CHOOSE AN ACTION BELOW)
+              DETAILS (ZERO TELEMETRY: ONLY SENT IF YOU CHOOSE AN ACTION BELOW)
             </label>
             <textarea
               id="feedback-message"
@@ -371,7 +371,7 @@ export const FeedbackModal = memo(function FeedbackModal({
           <div className="bg-white border-2 border-black p-2.5 text-[10px] font-bold space-y-1.5">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="uppercase text-black">
-                DIRECT EMAIL: <span className="text-black select-all">{SUPPORT_EMAIL}</span>
+                DIRECT EMAIL: <span className="text-black select-all normal-case">{SUPPORT_EMAIL}</span>
               </span>
               <div className="flex items-center gap-1.5">
                 <button
@@ -412,7 +412,7 @@ export const FeedbackModal = memo(function FeedbackModal({
             <div role="status" aria-live="polite" aria-atomic="true">
               {isMailUrlTruncated && (
                 <p className="text-[#B8005C]">
-                  Long message trimmed for email links — click COPY REPORT for full text.
+                  Long message trimmed for email links: click COPY REPORT for full text.
                 </p>
               )}
               {copyState === 'email' && (
@@ -423,7 +423,7 @@ export const FeedbackModal = memo(function FeedbackModal({
               )}
               {copyState === 'manual' && (
                 <p className="text-[#B8005C]">
-                  Clipboard restricted — select &amp; copy manually below.
+                  Clipboard restricted: select &amp; copy manually below.
                 </p>
               )}
             </div>

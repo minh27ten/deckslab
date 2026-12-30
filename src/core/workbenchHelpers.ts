@@ -7,9 +7,9 @@ import type { CardState, CardStyleConfig, CustomRarityDef } from './types';
 export type MobilePanel = 'presets' | 'stage' | 'inspector';
 
 export const MOBILE_PANELS: { id: MobilePanel; label: string }[] = [
-  { id: 'presets', label: '01: PRESETS' },
-  { id: 'stage', label: '02: STAGE' },
-  { id: 'inspector', label: '03: INSPECTOR' },
+  { id: 'presets', label: 'PRESETS' },
+  { id: 'stage', label: 'STAGE' },
+  { id: 'inspector', label: 'INSPECTOR' },
 ];
 
 export const DISCRETE_STYLE_KEYS = new Set<keyof CardStyleConfig>([

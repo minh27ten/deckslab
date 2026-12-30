@@ -673,7 +673,7 @@ function extractBalancedParenCalls(rawCss: string, fnNames: readonly string[]): 
         j++;
       }
       if (depth !== 0 || quote !== null) {
-        // Malformed / unclosed function call or string — treat as unsafe
+        // Malformed / unclosed function call or string - treat as unsafe
         argsList.push('https://malformed.invalid/');
         break;
       }

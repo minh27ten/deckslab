@@ -282,7 +282,7 @@ export const RightInspector = memo(function RightInspector({
                 tabIndex={isSelected ? 0 : -1}
                 onClick={() => onTabChange(tab)}
                 onKeyDown={(e) => handleTabKeyDown(e, idx)}
-                className={`min-h-[26px] py-1 text-[11px] font-bold uppercase cursor-pointer border-r-[3px] last:border-r-0 border-black transition-colors ${
+                className={`min-h-[26px] py-1 text-[11px] font-bold uppercase cursor-pointer border-r-[3px] last:border-r-0 border-black ${
                   isSelected
                     ? 'bg-[#FFE600] text-black'
                     : 'bg-white text-black hover:bg-[#FFF6B3]'
