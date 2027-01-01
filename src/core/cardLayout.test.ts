@@ -798,3 +798,20 @@ test('v1.3.4 M11/L8: tight footer avoids statRight overlap without sizeDeltas, 2
   assert.equal(specStd.safePx, Math.min(specStd.safePx, specStd.trimWidthPx * 0.12));
   assert.ok(specStd.safePx <= specTgc.safePx + 0.01);
 });
+
+test('noir poker back frame inset stays safely inside 3.0mm safe area across border widths 2..16', () => {
+  for (const borderWidth of [2, 6, 12, 16]) {
+    const card = createBlankCard('noir', 'poker');
+    card.content.title = 'DECKSLAB';
+    card.content.subtitle = 'OFFICIAL CARD BACK';
+    card.content.footerText = 'DECKSLAB PRO // REVERSE';
+    card.style.borderWidth = borderWidth;
+    const m = computeLayout(card, false);
+    const expectedInset = Math.max(38 * m.u, m.borderPx * 0.5 + 18 * m.u);
+    assert.ok(expectedInset >= 38 * m.u - 0.01, `expected noir inset >= 38*u (got ${expectedInset})`);
+    assert.ok(m.titleRect.x >= m.ox + expectedInset, `border ${borderWidth}: title left clipped noir frame`);
+    assert.ok(m.titleRect.x + m.titleRect.w <= m.ox + m.tw - expectedInset + 0.01, `border ${borderWidth}: title right clipped noir frame`);
+    assert.ok(m.artRect.h >= 70, `border ${borderWidth}: artRect collapsed`);
+    assert.ok(m.bodyRect.h >= 60, `border ${borderWidth}: bodyRect collapsed`);
+  }
+});

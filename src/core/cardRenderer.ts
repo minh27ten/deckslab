@@ -1245,7 +1245,7 @@ function drawFrameLayer(
     maybeDrawCustomFrame();
   } else if (card.preset === 'noir') {
     if (drawPresetFrame) {
-      const inset = Math.max(18 * m.u, b * 0.5 + 4 * m.u);
+      const inset = Math.max(38 * m.u, b * 0.5 + 18 * m.u);
       const fx = m.ox + inset;
       const fy = m.oy + inset;
       const fw = m.tw - inset * 2;
@@ -1257,10 +1257,10 @@ function drawFrameLayer(
 
       ctx.strokeStyle = scaleColorAlpha(accentColor, 0.5);
       ctx.lineWidth = 1.5 * m.u;
-      ctx.strokeRect(fx + 8 * m.u, fy + 8 * m.u, fw - 16 * m.u, fh - 16 * m.u);
+      ctx.strokeRect(fx + 7 * m.u, fy + 7 * m.u, fw - 14 * m.u, fh - 14 * m.u);
 
       // Diamond corner flourishes
-      const d = 10 * m.u;
+      const d = 7 * m.u;
       const corners = [
         [fx, fy],
         [fx + fw, fy],

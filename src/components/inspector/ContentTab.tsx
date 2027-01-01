@@ -859,7 +859,7 @@ export const ContentTab = memo(function ContentTab({
               onMouseDown={(e) => e.preventDefault()}
               onClick={() => applyInlineFormat('**')}
               title="Wrap selection in **bold**"
-              aria-label="Insert bold markup"
+              aria-label="B - Insert bold markup"
               className="min-w-[24px] min-h-[24px] bg-white hover:bg-[#FFE600] border-2 border-black px-1.5 py-0.5 text-[10px] font-bold cursor-pointer"
             >
               **B**
@@ -869,7 +869,7 @@ export const ContentTab = memo(function ContentTab({
               onMouseDown={(e) => e.preventDefault()}
               onClick={() => applyInlineFormat('*')}
               title="Wrap selection in *italic*"
-              aria-label="Insert italic markup"
+              aria-label="I - Insert italic markup"
               className="min-w-[24px] min-h-[24px] bg-white hover:bg-[#FFE600] border-2 border-black px-1.5 py-0.5 text-[10px] italic font-bold cursor-pointer"
             >
               *I*

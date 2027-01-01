@@ -50,7 +50,7 @@ export function computeRarityMetrics(
   if (card.preset === 'noir') {
     const halfW = 16 * u;
     const noirStrokeInner =
-      Math.max(18 * u, borderPx * 0.5 + 4 * u) + Math.max(3, borderPx * 0.55) * 0.5;
+      Math.max(38 * u, borderPx * 0.5 + 18 * u) + Math.max(3, borderPx * 0.55) * 0.5;
     const innerFrameRight = bleedX + tw - noirStrokeInner;
     const safeRight = bleedX + tw - safePx;
     const rightInset = Math.max(
@@ -233,7 +233,10 @@ export function computeLayout(card: CardState, includeBleed: boolean): LayoutMet
   const borderPx = Math.max(3, rawBorderW * 3.1 * u);
   // Reserve extra safe padding for Zine's offset hard shadows and thick outer borders
   const zineShadowPad = card.preset === 'zine' ? 9 * u : 0;
-  const outerFrameInset = Math.max(18 * u, borderPx * 0.5 + 4 * u);
+  const outerFrameInset =
+    card.preset === 'noir'
+      ? Math.max(38 * u, borderPx * 0.5 + 18 * u)
+      : Math.max(18 * u, borderPx * 0.5 + 4 * u);
   const borderInnerClearance = outerFrameInset + borderPx * 0.5 + 10 * u;
   const safeMarginX = spec.safePx + 6 * u + zineShadowPad;
   const padX = Math.max(

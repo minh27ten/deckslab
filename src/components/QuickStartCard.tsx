@@ -34,7 +34,7 @@ export const QuickStartCard = memo(function QuickStartCard({
         type="button"
         onClick={onDismiss}
         data-testid="btn-dismiss-quickstart"
-        aria-label="Close quick start"
+        aria-label="Got it, close quick start"
         title="Close quick start (Esc to close, ? button to reopen)"
         className="nb-btn-sm min-h-[24px] min-w-[24px] bg-[#FF2E93] text-black px-2 py-0.5 text-[10px] font-bold uppercase inline-flex items-center justify-center gap-1 cursor-pointer shrink-0"
       >

@@ -21,13 +21,13 @@ test('computeSplashSchedule completes quickly (<= 250ms) with faster reduced-mot
 });
 
 test('formatSplashBadge formats clean neutral edition badges', () => {
-  assert.equal(formatSplashBadge('1.3.8', false), 'v1.3.8 MINI');
-  assert.equal(formatSplashBadge('v1.3.8', true), 'v1.3.8 PRO');
+  assert.equal(formatSplashBadge('1.3.9', false), 'v1.3.9 MINI');
+  assert.equal(formatSplashBadge('v1.3.9', true), 'v1.3.9 PRO');
   assert.equal(formatSplashBadge('  ', false), 'v0.0.0 MINI');
 });
 
 test('initBootSplash is safe without DOM globals', () => {
-  const handle = initBootSplash({ badgeText: 'v1.3.8 MINI' });
+  const handle = initBootSplash({ badgeText: 'v1.3.9 MINI' });
   assert.equal(handle.isDismissed(), true);
   handle.dismiss();
   assert.equal(handle.isDismissed(), true);

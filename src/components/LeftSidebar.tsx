@@ -1076,7 +1076,7 @@ export const LeftSidebar = memo(function LeftSidebar({
                       ? 'Click again to confirm resetting workspace & local draft'
                       : 'Reset workspace to default sample card'
                   }
-                  aria-label={confirmReset ? 'Confirm reset workspace' : 'Reset workspace'}
+                  aria-label={confirmReset ? 'Sure? Confirm reset workspace' : 'Reset all workspace'}
                   className={`min-h-[24px] border border-black px-1.5 py-0.5 text-[10px] font-bold uppercase cursor-pointer flex items-center gap-0.5 ${
                     confirmReset
                       ? 'bg-[#FF2E93] text-black'
